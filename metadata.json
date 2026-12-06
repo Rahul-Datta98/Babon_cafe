@@ -1,0 +1,8 @@
+{
+  "name": "Babon Cafe — Coffee, Tea & Snacks",
+  "description": "Neighborhood specialty coffee, Assam & masala tea, and freshly prepared snacks stall at Road No. 3, Ronaldsay Road, Ramnagar, Agartala.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

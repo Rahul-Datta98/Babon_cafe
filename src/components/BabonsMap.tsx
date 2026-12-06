@@ -1,0 +1,114 @@
+import React, { useState } from 'react';
+import {
+  APIProvider,
+  AdvancedMarker,
+  InfoWindow,
+  Map as GoogleMap,
+  Pin,
+  useAdvancedMarkerRef,
+} from '@vis.gl/react-google-maps';
+import { ExternalLink, MapPin } from 'lucide-react';
+import { BABONS_CAFE_INFO } from '../data/cafeData';
+
+const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string | undefined;
+
+const BabonsCafeMarker: React.FC = () => {
+  const [infoOpen, setInfoOpen] = useState(false);
+  const [markerRef, marker] = useAdvancedMarkerRef();
+
+  return (
+    <>
+      <AdvancedMarker
+        ref={markerRef}
+        position={BABONS_CAFE_INFO.coordinates}
+        title="Babons Cafe — Ramnagar Road No. 3, Agartala"
+        onClick={() => setInfoOpen((prev) => !prev)}
+      >
+        <Pin
+          background="#3B1F0E"
+          borderColor="#FEF4E8"
+          glyphColor="#F5C17A"
+          scale={1.25}
+        />
+      </AdvancedMarker>
+
+      {infoOpen && marker && (
+        <InfoWindow
+          anchor={marker}
+          maxWidth={260}
+          onCloseClick={() => setInfoOpen(false)}
+        >
+          <div className="p-1 text-[#2B170C] font-sans">
+            <p className="font-bold text-sm text-[#2B170C]">{BABONS_CAFE_INFO.name}</p>
+            <p className="text-xs text-[#5C402D] mt-0.5 leading-snug">
+              {BABONS_CAFE_INFO.fullAddress}
+            </p>
+            <p className="text-[11px] text-[#9E601B] font-medium mt-1">
+              Mon–Sat · 10 AM–2 PM &amp; 5 PM–10 PM
+            </p>
+            <a
+              href={BABONS_CAFE_INFO.googleMapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 mt-2 text-xs font-semibold text-[#3B1F0E] underline hover:text-[#B6711E]"
+            >
+              <span>Directions on Google Maps</span>
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          </div>
+        </InfoWindow>
+      )}
+    </>
+  );
+};
+
+export const BabonsMap: React.FC = () => {
+  if (!GOOGLE_MAPS_API_KEY) {
+    return (
+      <div className="w-full h-[300px] sm:h-[380px] lg:h-[400px] rounded-[20px] sm:rounded-[22px] bg-[#2B170C] text-[#FEF4E8] flex flex-col items-center justify-center p-6 text-center gap-3">
+        <MapPin className="w-7 h-7 text-[#F5C17A]" aria-hidden="true" />
+        <p className="text-sm font-semibold">Babons Cafe — Ramnagar, Agartala</p>
+        <p className="text-xs text-[#FEF4E8]/75 max-w-[34ch]">
+          {BABONS_CAFE_INFO.fullAddress} ({BABONS_CAFE_INFO.coordinatesLabel})
+        </p>
+        <a
+          href={BABONS_CAFE_INFO.googleMapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#D98E32] text-[#24130A] text-xs font-bold hover:bg-[#E49D43] transition-colors"
+        >
+          <span>Open in Google Maps</span>
+          <ExternalLink className="w-3.5 h-3.5" />
+        </a>
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className="relative w-full h-[300px] sm:h-[380px] lg:h-[400px] rounded-[20px] sm:rounded-[22px] overflow-hidden border border-[#FEF4E8]/18 shadow-[0_18px_40px_rgba(24,12,6,0.3)]"
+      data-testid="babons-google-map"
+    >
+      <APIProvider
+        apiKey={GOOGLE_MAPS_API_KEY}
+        libraries={['marker']}
+        language="en"
+        region="IN"
+      >
+        <GoogleMap
+          mapId="DEMO_MAP_ID"
+          defaultCenter={BABONS_CAFE_INFO.coordinates}
+          defaultZoom={17}
+          gestureHandling="cooperative"
+          mapTypeControl={false}
+          streetViewControl={false}
+          fullscreenControl={true}
+          internalUsageAttributionIds={['gmp_mcp_codeassist_v1_aistudio']}
+          style={{ width: '100%', height: '100%' }}
+        >
+          <BabonsCafeMarker />
+        </GoogleMap>
+      </APIProvider>
+    </div>
+  );
+};
