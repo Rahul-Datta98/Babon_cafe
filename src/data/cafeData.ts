@@ -81,8 +81,27 @@ export interface PatronNote {
   id: string;
   name: string;
   neighborhood: string;
+  visitFrequency: string;
+  rating: string;
   quote: string;
   favoriteItem: string;
+  favoriteProductId: string;
+}
+
+export interface DailySpecial {
+  dayIndex: number; // 0 = Sun, 1 = Mon ... 6 = Sat
+  dayLabel: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  batchWindow: string;
+  pairingItems: string[];
+  counterPrice: number;
+  soloNote: string;
+  productId: string;
+  image: string;
+  imageAlt: string;
+  baristaNote: string;
 }
 
 export const IMAGES = {
@@ -411,21 +430,170 @@ export const PATRON_NOTES: PatronNote[] = [
     id: 'note-1',
     name: 'Anirban Debnath',
     neighborhood: 'Ramnagar Road No. 4',
-    quote: 'Our everyday 6 PM stop after work. Warm egg puffs and kulhad masala tea here taste consistently fresh, never rushed.',
-    favoriteItem: 'Kulhad Masala Tea & Flaky Egg Puff',
+    visitFrequency: 'Evening Regular · 2+ Years',
+    rating: '5.0 / 5',
+    quote:
+      'Our everyday 6 PM stop after work. Warm egg puffs and kulhad masala tea here taste consistently fresh, never rushed.',
+    favoriteItem: 'Kulhad Spiced Masala Chai',
+    favoriteProductId: 'kulhad-masala-chai',
   },
   {
     id: 'note-2',
     name: 'Sohini Chakraborty',
     neighborhood: 'Krishnanagar, Agartala',
-    quote: 'Warm lighting, calm vibe, and genuinely rich cold coffee without being overly sweet. Easily one of the coziest corners on Ronaldsay Road.',
+    visitFrequency: 'Weekend Regular',
+    rating: '5.0 / 5',
+    quote:
+      'Warm lighting, calm vibe, and genuinely rich caramel cold coffee without being overly sweet. Easily one of the coziest corners on Ronaldsay Road.',
     favoriteItem: 'Classic Caramel Cold Coffee',
+    favoriteProductId: 'caramel-cold-coffee',
   },
   {
     id: 'note-3',
     name: 'Rituparna Saha',
     neighborhood: 'College Tilla',
-    quote: 'Stopped by with friends for tea and stayed two hours. The grilled paneer sandwich and crispy puffs arrived steaming hot.',
+    visitFrequency: 'Afternoon Visitor',
+    rating: '4.9 / 5',
+    quote:
+      'Stopped by with friends for tea and stayed two hours. The grilled paneer sandwich and crispy puffs arrived steaming hot right off the press.',
     favoriteItem: 'Spiced Paneer Grilled Sandwich',
+    favoriteProductId: 'grilled-paneer-sandwich',
+  },
+  {
+    id: 'note-4',
+    name: 'Subhajit Roy',
+    neighborhood: 'Melarmath, Agartala',
+    visitFrequency: 'Morning Regular',
+    rating: '5.0 / 5',
+    quote:
+      'Nothing beats the flaky crust on their 10 AM bakery egg puff paired with strong ginger cutting tea before heading to office.',
+    favoriteItem: 'Flaky Bakery Egg Puff',
+    favoriteProductId: 'flaky-bakery-egg-puff',
+  },
+  {
+    id: 'note-5',
+    name: 'Mousumi Bhattacharjee',
+    neighborhood: 'Banamalipur',
+    visitFrequency: 'Evening Adda Regular',
+    rating: '5.0 / 5',
+    quote:
+      'Soft toasted Irani bun maska dipped straight into spiced clay-cup tea — simple, honest flavors crafted with real care.',
+    favoriteItem: 'Irani Butter Bun Maska',
+    favoriteProductId: 'bun-maska-toast',
+  },
+];
+
+export const DAILY_SPECIALS: DailySpecial[] = [
+  {
+    dayIndex: 1,
+    dayLabel: 'Monday',
+    title: 'Kulhad Cardamom Chai & Warm Egg Puff Duo',
+    subtitle: 'Monday Counter Pour · Ramnagar Classic',
+    description:
+      'Kick off the week with our copper-kettle Upper Assam masala chai poured into a smoky clay kulhad, served alongside an oven-crisp caramelized onion egg puff.',
+    batchWindow: '10:00 AM – 2:00 PM · 5:00 PM – 9:30 PM',
+    pairingItems: ['1 Clay Kulhad Masala Chai', '1 Oven-Fresh Flaky Egg Puff', 'House Mint Chutney'],
+    counterPrice: 65,
+    soloNote: 'Served fresh at the counter while trays stay hot',
+    productId: 'kulhad-masala-chai',
+    image: IMAGES.heroMasalaChai,
+    imageAlt: 'Steaming clay kulhad of spiced Assam masala chai beside green cardamom and cinnamon',
+    baristaNote: 'Extra crushed green cardamom steeped slow in today’s kettle batch.',
+  },
+  {
+    dayIndex: 2,
+    dayLabel: 'Tuesday',
+    title: 'Double-Swirl Caramel Cold Coffee & Paneer Grill',
+    subtitle: 'Tuesday House Feature · Chilled & Crisp',
+    description:
+      'Tall fluted glass of slow-swirled double espresso caramel cold coffee paired with char-grilled spiced cottage cheese sandwich triangles.',
+    batchWindow: '10:30 AM – 2:00 PM · 5:00 PM – 9:30 PM',
+    pairingItems: ['1 Classic Caramel Cold Coffee', '4 Grilled Paneer Triangles', 'Fresh Coriander Chutney'],
+    counterPrice: 185,
+    soloNote: 'Prepared to order — chilled glass & crisp grill press',
+    productId: 'caramel-cold-coffee',
+    image: IMAGES.coldCoffeeSwirl,
+    imageAlt: 'Chilled fluted glass of Babons Cafe caramel cold coffee with dark espresso swirls',
+    baristaNote: 'House caramel reduced in small pans this morning for deep roasted notes.',
+  },
+  {
+    dayIndex: 3,
+    dayLabel: 'Wednesday',
+    title: 'Oven-Crisp Bakery Egg Puff & Adrak Cutting Tea',
+    subtitle: 'Wednesday Oven Batch · Midweek Boost',
+    description:
+      'Shatteringly flaky laminated puff pastry filled with peppery onion masala and seasoned egg, matched with brisk ginger-simmered Assam cutting tea.',
+    batchWindow: '10:00 AM – 1:45 PM · 5:00 PM – 9:00 PM',
+    pairingItems: ['1 Flaky Bakery Egg Puff', '1 Adrak Kadak Cutting Tea', 'Cracked Pepper Dust'],
+    counterPrice: 55,
+    soloNote: 'Small oven trays baked fresh at 10 AM and 5 PM sharp',
+    productId: 'flaky-bakery-egg-puff',
+    image: IMAGES.eggPuffPastry,
+    imageAlt: 'Two golden flaky bakery egg puffs with spiced caramelized onion filling',
+    baristaNote: 'Freshly pounded ginger root steeped 18 minutes for a clean copper finish.',
+  },
+  {
+    dayIndex: 4,
+    dayLabel: 'Thursday',
+    title: 'Roasted Hazelnut Cappuccino & Butter Bun Maska',
+    subtitle: 'Thursday Slow Pour · Velvety & Warm',
+    description:
+      'Hand-poured stoneware cappuccino infused with warm roasted hazelnut aroma, served with a cloud-soft cast-iron griddled bun brushed with salted butter.',
+    batchWindow: '10:00 AM – 2:00 PM · 5:00 PM – 9:30 PM',
+    pairingItems: ['1 Roasted Hazelnut Cappuccino', '1 Griddled Butter Bun Maska', 'Cracked Black Pepper'],
+    counterPrice: 150,
+    soloNote: 'Hand-poured microfoam served in pre-warmed stoneware',
+    productId: 'hazelnut-cappuccino',
+    image: IMAGES.teaCoffeePour,
+    imageAlt: 'Barista pouring silky microfoam cappuccino art beside a warm cafe counter',
+    baristaNote: 'Dialed in on our medium-dark Arabica roast for nutty cocoa sweetness.',
+  },
+  {
+    dayIndex: 5,
+    dayLabel: 'Friday',
+    title: 'Babons House Espresso & Herb Vegetable Cutlets',
+    subtitle: 'Friday Evening Adda · Cabin-Style Crisp',
+    description:
+      'Velvety whipped Arabica house brew coffee paired with two crunchy beetroot-and-herb cabin cutlets dusted with roasted chaat spice.',
+    batchWindow: '10:30 AM – 2:00 PM · 5:00 PM – 9:45 PM',
+    pairingItems: ['1 Babons House Brew Coffee', '2 Golden Herb Cutlets', 'Mint & Gondhoraj Dip'],
+    counterPrice: 130,
+    soloNote: 'Crisp evening batch fried to order from 5 PM onward',
+    productId: 'babons-house-coffee',
+    image: IMAGES.bakerySnacksTray,
+    imageAlt: 'Golden evening spread of crispy vegetable cutlets, puffs, and savory bakery snacks',
+    baristaNote: 'Finished with a squeeze of fragrant Tripura Gondhoraj lime on the side.',
+  },
+  {
+    dayIndex: 6,
+    dayLabel: 'Saturday',
+    title: 'Tripura Honey Lemon Tea & Evening Snacks Platter',
+    subtitle: 'Saturday Unwind · Bright & Golden',
+    description:
+      'Glowing amber whole-leaf regional tea balanced with raw forest honey and Gondhoraj lime, paired with warm butter bun maska and flaky veg puff.',
+    batchWindow: '10:00 AM – 2:00 PM · 5:00 PM – 10:00 PM',
+    pairingItems: ['1 Tripura Honey Lemon Tea', '1 Masala Veg Puff', '1 Warm Butter Bun Maska'],
+    counterPrice: 115,
+    soloNote: 'Ideal Saturday evening table spread on Ronaldsay Road',
+    productId: 'tripura-honey-lemon-tea',
+    image: IMAGES.heroSnacksPlatter,
+    imageAlt: 'Evening cafe platter of butter bun maska, crisp snacks, and warm tea pours',
+    baristaNote: 'Steeped gently at 85°C to keep floral honey and citrus aromatics crisp.',
+  },
+  {
+    dayIndex: 0,
+    dayLabel: 'Sunday Preview',
+    title: 'Monday Morning Preview: Kulhad Chai & Flaky Egg Puff',
+    subtitle: 'Closed Sundays · Fresh Trays Return Monday 10 AM',
+    description:
+      'Our counter rests on Sundays so every kettle and oven batch starts fresh Monday morning at 10 AM — featuring clay-cup masala chai and flaky egg puffs.',
+    batchWindow: 'Returns Monday · 10:00 AM – 2:00 PM & 5:00 PM – 10:00 PM',
+    pairingItems: ['1 Clay Kulhad Masala Chai', '1 Oven-Fresh Flaky Egg Puff', 'House Mint Chutney'],
+    counterPrice: 65,
+    soloNote: 'Walk in Monday morning on Road No. 3, Ramnagar',
+    productId: 'kulhad-masala-chai',
+    image: IMAGES.heroMasalaChai,
+    imageAlt: 'Steaming clay kulhad of spiced Assam masala chai beside green cardamom and cinnamon',
+    baristaNote: 'Fresh spice blend ground every Monday morning before first pour.',
   },
 ];

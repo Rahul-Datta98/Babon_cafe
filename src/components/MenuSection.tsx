@@ -40,16 +40,16 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
         className="flex flex-col lg:flex-row lg:items-end justify-between gap-5 sm:gap-6"
       >
         <div className="space-y-1.5 sm:space-y-2">
-          <p className="text-[11px] sm:text-xs font-semibold tracking-[0.1em] uppercase text-[#9E601B]">
+          <p className="text-xs font-medium text-[#9E5D16]">
             Tea · Coffee · Snacks
           </p>
           <h2
             id="menu-heading"
-            className="font-script text-[1.95rem] sm:text-4xl text-[#2B170C]"
+            className="font-display text-[1.95rem] sm:text-4xl font-semibold tracking-tight text-[#1F140E]"
           >
-            What&rsquo;s Served at Babons Cafe
+            What&rsquo;s Served at <span className="italic font-medium text-[#9E5D16]">Babons Cafe</span>
           </h2>
-          <p className="text-[13.5px] sm:text-sm text-[#5C402D] max-w-[56ch] leading-relaxed">
+          <p className="text-[13.5px] sm:text-sm text-[#5C4435] max-w-[56ch] leading-relaxed">
             Explore our everyday Assam teas, handcrafted coffees, oven-baked egg puffs, and crisp evening snacks. Full seasonal menu updates coming soon.
           </p>
         </div>
@@ -70,10 +70,10 @@ export const MenuSection: React.FC<MenuSectionProps> = ({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => onSelectCategory(category)}
-                  className={`min-h-[38px] sm:min-h-[34px] px-2 sm:px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#3B1F0E] ${
+                  className={`min-h-[38px] sm:min-h-[34px] px-2 sm:px-3.5 py-2 text-xs font-semibold rounded-lg transition-all whitespace-nowrap focus-visible:outline-2 focus-visible:outline-[#1F140E] ${
                     isActive
-                      ? 'bg-[#3B1F0E] text-[#FEF4E8] shadow-sm'
-                      : 'text-[#5C402D] hover:text-[#2B170C]'
+                      ? 'bg-[#1F140E] text-[#FBF7F1] shadow-sm'
+                      : 'text-[#5C4435] hover:text-[#1F140E]'
                   }`}
                 >
                   {category}

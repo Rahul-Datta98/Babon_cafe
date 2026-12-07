@@ -68,14 +68,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProduct }) => 
 
       {/* Upper Hero Editorial Split */}
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center pt-1 sm:pt-3">
-        {/* Left Column: Brand Headline & Tea/Coffee/Snacks Craft */}
-        <div className="lg:col-span-6 space-y-3.5 sm:space-y-4">
-          <div className="text-[11px] sm:text-xs font-semibold tracking-[0.06em] text-[#7D573A] flex flex-wrap items-center gap-x-2 gap-y-1">
+        {/* Left Column: Modern Brand Headline & Tea/Coffee/Snacks Craft */}
+        <div className="lg:col-span-6 space-y-4">
+          <div className="text-[11px] sm:text-xs font-medium tracking-[0.02em] text-[#6E5341] flex flex-wrap items-center gap-x-2 gap-y-1">
             <span>{BABONS_CAFE_INFO.locality}</span>
             <span aria-hidden="true">·</span>
             <span>Ronaldsay Road, Road No. 3</span>
             <span aria-hidden="true">·</span>
-            <span className="text-[#9E601B]">Rated {BABONS_CAFE_INFO.rating}</span>
+            <span className="text-[#9E5D16] font-semibold">Rated {BABONS_CAFE_INFO.rating}</span>
           </div>
 
           <AnimatePresence mode="wait">
@@ -85,29 +85,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProduct }) => 
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0.25, y: -8 }}
               transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-              className="space-y-3.5 sm:space-y-4"
+              className="space-y-4"
             >
-              <div className="space-y-1">
-                <h1 className="font-script text-[2.35rem] sm:text-[3.45rem] lg:text-[3.85rem] leading-[1.06] text-[#2B170C]">
+              <div className="space-y-1.5">
+                <h1 className="font-display text-[2.35rem] sm:text-[3.35rem] lg:text-[3.7rem] leading-[1.04] font-semibold tracking-[-0.03em] text-[#1F140E]">
                   <span className="block">{specialty.headlineTop}</span>
-                  <span className="block">{specialty.headlineBottom}</span>
+                  <span className="block italic font-medium text-[#9E5D16]">
+                    {specialty.headlineBottom}
+                  </span>
                 </h1>
-                <CaramelBrushUnderline className="w-40 sm:w-56 h-3.5 sm:h-4 -mt-0.5" />
+                <CaramelBrushUnderline className="w-36 sm:w-48 h-3 opacity-80" />
               </div>
 
-              <p className="text-[13.5px] sm:text-[15px] leading-relaxed text-[#5C402D] max-w-[46ch]">
+              <p className="text-[14px] sm:text-[15.5px] leading-relaxed text-[#5C4435] max-w-[46ch]">
                 {specialty.description}
               </p>
 
-              {/* Frosted glass counter highlight card */}
+              {/* Modern frosted architectural counter highlight card */}
               <div className="glass-parchment rounded-2xl px-4 py-3 flex flex-col sm:inline-flex sm:flex-row sm:items-baseline gap-x-4 gap-y-0.5 w-full sm:w-auto">
                 <span
                   data-testid="hero-price-cue"
-                  className="text-xl sm:text-3xl font-bold text-[#2B170C] tabular-nums tracking-tight"
+                  className="text-xl sm:text-2xl font-bold text-[#1F140E] tabular-nums tracking-tight"
                 >
                   {specialty.priceLabel}
                 </span>
-                <span className="text-xs font-medium text-[#7D573A]">
+                <span className="text-xs font-medium text-[#6E5341]">
                   {specialty.servingCue}
                 </span>
               </div>
@@ -115,30 +117,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ onSelectProduct }) => 
           </AnimatePresence>
 
           {/* Mobile-optimized thumb-friendly CTA cluster */}
-          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3.5 pt-1">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-2.5 sm:gap-3 pt-1">
             <a
               href="#menu"
-              className="h-12 sm:h-11 px-6 rounded-xl bg-[#3B1F0E] hover:bg-[#24130A] text-[#FEF4E8] inline-flex items-center justify-center gap-2 shadow-[0_12px_26px_rgba(59,31,14,0.28)] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#D98E32]"
+              className="h-12 sm:h-11 px-6 rounded-xl bg-[#1F140E] hover:bg-[#140D09] text-[#FBF7F1] inline-flex items-center justify-center gap-2 shadow-[0_12px_26px_rgba(20,13,9,0.24)] transition-all duration-150 active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#C87A24]"
             >
-              <span className="font-script text-lg leading-none text-[#F4D8B2]">Explore</span>
+              <span className="font-display italic text-base leading-none text-[#E6A454]">
+                Explore
+              </span>
               <span className="text-sm font-semibold">Tea, Coffee &amp; Snacks</span>
             </a>
 
-            <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3.5">
-              <button
-                type="button"
-                onClick={() => onSelectProduct(matchedProduct)}
-                className="h-11 px-4 sm:px-5 rounded-xl glass-parchment hover:bg-[#F6E6D2] text-[#2B170C] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#3B1F0E]"
+            <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3">
+              <a
+                href="#special"
+                className="h-11 px-4 sm:px-5 rounded-xl glass-parchment hover:bg-[#F3ECE1] text-[#1F140E] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors active:scale-[0.98] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#1F140E]"
               >
-                <span>Tasting Notes</span>
-                <ArrowUpRight className="w-3.5 h-3.5" />
-              </button>
+                <span>Today&rsquo;s Special</span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#9E5D16]" />
+              </a>
 
               <a
                 href={BABONS_CAFE_INFO.phoneHref}
-                className="h-11 px-3 sm:px-1 rounded-xl sm:rounded-none glass-parchment sm:bg-transparent sm:border-none sm:shadow-none sm:backdrop-blur-none inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#6A452C] hover:text-[#2B170C] transition-colors whitespace-nowrap tabular-nums"
+                className="h-11 px-3 sm:px-1 rounded-xl sm:rounded-none glass-parchment sm:bg-transparent sm:border-none sm:shadow-none sm:backdrop-blur-none inline-flex items-center justify-center gap-1.5 text-xs font-semibold text-[#5C4435] hover:text-[#1F140E] transition-colors whitespace-nowrap tabular-nums"
               >
-                <Phone className="w-3.5 h-3.5 text-[#B6711E]" />
+                <Phone className="w-3.5 h-3.5 text-[#C87A24]" />
                 <span>{BABONS_CAFE_INFO.phoneDisplay}</span>
               </a>
             </div>

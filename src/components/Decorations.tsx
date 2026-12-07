@@ -5,7 +5,7 @@ export const BabonsCrestLogo: React.FC<{ className?: string }> = ({
   className = 'w-16 h-16',
 }) => (
   <div
-    className={`relative flex items-center justify-center rounded-full bg-[#3B1F0E] border-2 border-[#D98E32] shadow-[0_8px_24px_rgba(24,11,4,0.42)] select-none ${className}`}
+    className={`relative flex items-center justify-center rounded-full bg-[#1F140E] border-2 border-[#E6A454] shadow-[0_8px_24px_rgba(14,8,4,0.45)] select-none ${className}`}
     aria-hidden="true"
   >
     <svg viewBox="0 0 80 80" className="w-full h-full p-1" fill="none">
@@ -13,31 +13,31 @@ export const BabonsCrestLogo: React.FC<{ className?: string }> = ({
         cx="40"
         cy="40"
         r="35"
-        stroke="#D98E32"
-        strokeWidth="1.25"
-        strokeDasharray="2.5 2.5"
-        opacity="0.85"
+        stroke="#E6A454"
+        strokeWidth="1.15"
+        strokeDasharray="2 3"
+        opacity="0.8"
       />
-      <circle cx="40" cy="40" r="29" stroke="#FEF4E8" strokeWidth="0.75" opacity="0.4" />
-      <path d="M27 39h22v7c0 6-4.5 10.5-11 10.5S27 52 27 46v-7Z" fill="#D98E32" />
+      <circle cx="40" cy="40" r="29" stroke="#FBF7F1" strokeWidth="0.7" opacity="0.32" />
+      <path d="M27 39h22v7c0 6-4.5 10.5-11 10.5S27 52 27 46v-7Z" fill="#E6A454" />
       <path
         d="M49 41h3.5a3.5 3.5 0 0 1 0 7H49"
-        stroke="#D98E32"
+        stroke="#E6A454"
         strokeWidth="2.2"
         strokeLinecap="round"
       />
-      <path d="M23 58.5h30" stroke="#FEF4E8" strokeWidth="2" strokeLinecap="round" />
-      <path d="M33 34c0-3 2-3.5 2-6.5" stroke="#FEF4E8" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M38.5 33c0-3 2-4 2-7.5" stroke="#FEF4E8" strokeWidth="1.6" strokeLinecap="round" />
-      <path d="M44 34c0-3 2-3.5 2-6.5" stroke="#FEF4E8" strokeWidth="1.6" strokeLinecap="round" />
+      <path d="M23 58.5h30" stroke="#FBF7F1" strokeWidth="1.9" strokeLinecap="round" />
+      <path d="M33 34c0-3 2-3.5 2-6.5" stroke="#FBF7F1" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M38.5 33c0-3 2-4 2-7.5" stroke="#FBF7F1" strokeWidth="1.5" strokeLinecap="round" />
+      <path d="M44 34c0-3 2-3.5 2-6.5" stroke="#FBF7F1" strokeWidth="1.5" strokeLinecap="round" />
       <text
         x="40"
         y="21"
         textAnchor="middle"
-        fill="#FEF4E8"
+        fill="#FBF7F1"
         fontSize="6.7"
         fontWeight="700"
-        letterSpacing="1.3"
+        letterSpacing="1.5"
       >
         BABONS
       </text>
@@ -45,10 +45,10 @@ export const BabonsCrestLogo: React.FC<{ className?: string }> = ({
         x="40"
         y="68"
         textAnchor="middle"
-        fill="#D98E32"
-        fontSize="6.4"
+        fill="#E6A454"
+        fontSize="6.3"
         fontWeight="700"
-        letterSpacing="1.4"
+        letterSpacing="1.6"
       >
         CAFE
       </text>
@@ -193,14 +193,13 @@ export const LiquidBrewWave: React.FC<{ className?: string; flip?: boolean }> = 
     >
       <path
         d="M0,36 C180,68 340,6 540,38 C760,72 960,12 1200,34 L1200,72 L0,72 Z"
-        fill="#D98E32"
-        fillOpacity="0.18"
+        fill="#C87A24"
+        fillOpacity="0.14"
         className="animate-liquid-reverse"
       />
       <path
         d="M0,44 C220,12 420,66 640,34 C860,2 1040,58 1200,36 L1200,72 L0,72 Z"
-        fill="#3B1F0E"
-        fillOpacity="0.92"
+        fill="#1F140E"
         className="animate-liquid-slow"
       />
     </svg>

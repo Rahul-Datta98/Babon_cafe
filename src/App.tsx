@@ -4,8 +4,9 @@ import { BABONS_CAFE_INFO, CafeProduct, MenuCategory } from './data/cafeData';
 import { LiquidBrewWave, RoastedBeanCluster } from './components/Decorations';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { PairingsBand } from './components/PairingsBand';
+import { TodaysSpecialSection } from './components/TodaysSpecialSection';
 import { MenuSection } from './components/MenuSection';
+import { CustomerFavoritesSection } from './components/CustomerFavoritesSection';
 import { GallerySection } from './components/GallerySection';
 import { VisitSection } from './components/VisitSection';
 import { DishModal } from './components/DishModal';
@@ -45,7 +46,7 @@ export default function App() {
   return (
     <div
       id="top"
-      className="min-h-screen bg-[#2E1D15] relative overflow-x-clip pt-2.5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:py-8 px-2 sm:px-6 lg:px-10"
+      className="min-h-screen bg-[#1A110C] relative overflow-x-clip pt-2.5 pb-[calc(5.5rem+env(safe-area-inset-bottom))] md:py-8 px-2 sm:px-6 lg:px-10"
     >
       {/* Non-intrusive Google Maps Platform quota notice (only triggered on quota error) */}
       {mapsQuotaExceeded && (
@@ -69,25 +70,25 @@ export default function App() {
       <motion.div
         aria-hidden="true"
         style={{ scaleX }}
-        className="fixed top-0 inset-x-0 h-[3px] origin-left bg-gradient-to-r from-[#B6711E] via-[#F5C17A] to-[#D98E32] z-50 pointer-events-none"
+        className="fixed top-0 inset-x-0 h-[3px] origin-left bg-gradient-to-r from-[#C87A24] via-[#E6A454] to-[#C87A24] z-50 pointer-events-none"
       />
 
-      {/* Scroll-parallax roasted coffee bean clusters on the outer espresso frame */}
+      {/* Scroll-parallax roasted coffee bean clusters on the outer roast frame */}
       <motion.div
         style={{ y: topBeanY }}
-        className="hidden lg:block fixed top-2 right-2 opacity-60 pointer-events-none"
+        className="hidden lg:block fixed top-2 right-2 opacity-40 pointer-events-none"
       >
         <RoastedBeanCluster className="w-44 h-44" />
       </motion.div>
       <motion.div
         style={{ y: bottomBeanY }}
-        className="hidden lg:block fixed bottom-2 left-2 opacity-50 pointer-events-none"
+        className="hidden lg:block fixed bottom-2 left-2 opacity-35 pointer-events-none"
       >
         <RoastedBeanCluster className="w-40 h-40 rotate-180" />
       </motion.div>
 
-      {/* Centered Rounded Parchment Cream Cafe Canvas */}
-      <div className="relative z-10 mx-auto max-w-[1220px] rounded-[22px] sm:rounded-[32px] parchment-canvas border-[3px] sm:border-[7px] border-[#6A5243] shadow-[0_28px_70px_rgba(18,9,4,0.6)] overflow-clip">
+      {/* Centered Rounded Modern Linen Cafe Canvas */}
+      <div className="relative z-10 mx-auto max-w-[1220px] rounded-[22px] sm:rounded-[30px] parchment-canvas border-[2px] sm:border-[5px] border-[#38271E] shadow-[0_28px_70px_rgba(10,5,2,0.65)] overflow-clip">
         <ScrollSpillAccents />
 
         <Navbar onTriggerSearch={handleTriggerSearch} />
@@ -95,7 +96,7 @@ export default function App() {
         <main>
           <HeroSection onSelectProduct={setActiveProduct} />
 
-          <PairingsBand />
+          <TodaysSpecialSection onSelectProduct={setActiveProduct} />
 
           <MenuSection
             selectedCategory={selectedCategory}
@@ -106,6 +107,8 @@ export default function App() {
             onSelectProduct={setActiveProduct}
           />
 
+          <CustomerFavoritesSection onSelectProduct={setActiveProduct} />
+
           <GallerySection />
 
           <VisitSection />
@@ -113,19 +116,21 @@ export default function App() {
 
         {/* Liquid wave edge flowing into the Footer */}
         <LiquidBrewWave />
-        <footer className="px-4 sm:px-10 lg:px-14 pt-6 pb-8 bg-[#3B1F0E] text-[#FEF4E8]">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-[#FEF4E8]/12">
+        <footer className="px-4 sm:px-10 lg:px-14 pt-6 pb-8 bg-[#1F140E] text-[#FBF7F1]">
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-5 border-b border-[#FBF7F1]/12">
             <div>
-              <p className="font-script text-2xl text-[#FEF4E8]">Babons Cafe</p>
-              <p className="mt-1 text-xs text-[#FEF4E8]/75">
+              <p className="font-display text-2xl font-semibold tracking-tight text-[#FBF7F1]">
+                Babons Cafe
+              </p>
+              <p className="mt-1 text-xs text-[#FBF7F1]/72">
                 {BABONS_CAFE_INFO.fullAddress}
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs text-[#FEF4E8]/85">
+            <div className="flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs text-[#FBF7F1]/82">
               <a
                 href={BABONS_CAFE_INFO.phoneHref}
-                className="hover:text-[#F5C17A] transition-colors tabular-nums"
+                className="hover:text-[#E6A454] transition-colors tabular-nums"
               >
                 {BABONS_CAFE_INFO.phoneDisplay}
               </a>
@@ -134,7 +139,7 @@ export default function App() {
                 href={BABONS_CAFE_INFO.googleMapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-[#F5C17A] transition-colors"
+                className="hover:text-[#E6A454] transition-colors"
               >
                 Google Maps Directions
               </a>
@@ -144,7 +149,7 @@ export default function App() {
           </div>
 
           {/* Designer & Gift Attribution stacked cleanly in the footer */}
-          <div className="pt-5 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 text-xs text-[#FEF4E8]/75">
+          <div className="pt-5 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-3 text-xs text-[#FBF7F1]/72">
             <span>Tea, Coffee &amp; Snacks · Ramnagar, Agartala</span>
 
             <div className="flex flex-col sm:items-end gap-1.5">
@@ -154,7 +159,7 @@ export default function App() {
                   href={BABONS_CAFE_INFO.designerPortfolioUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#F5C17A] underline decoration-[#F5C17A]/50 underline-offset-4 hover:text-[#FEF4E8] hover:decoration-[#FEF4E8] transition-colors focus-visible:outline-2 focus-visible:outline-[#D98E32] rounded"
+                  className="font-semibold text-[#E6A454] underline decoration-[#E6A454]/50 underline-offset-4 hover:text-[#FBF7F1] hover:decoration-[#FBF7F1] transition-colors focus-visible:outline-2 focus-visible:outline-[#E6A454] rounded"
                 >
                   {BABONS_CAFE_INFO.designerName}
                 </a>
@@ -165,7 +170,7 @@ export default function App() {
                   href={BABONS_CAFE_INFO.giftPartnerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-semibold text-[#F5C17A] underline decoration-[#F5C17A]/50 underline-offset-4 hover:text-[#FEF4E8] hover:decoration-[#FEF4E8] transition-colors focus-visible:outline-2 focus-visible:outline-[#D98E32] rounded"
+                  className="font-semibold text-[#E6A454] underline decoration-[#E6A454]/50 underline-offset-4 hover:text-[#FBF7F1] hover:decoration-[#FBF7F1] transition-colors focus-visible:outline-2 focus-visible:outline-[#E6A454] rounded"
                 >
                   {BABONS_CAFE_INFO.giftPartnerName}
                 </a>
