@@ -1,70 +1,56 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CAFE_PRODUCTS, DAILY_SPECIALS, PATRON_NOTES } from '../data/cafeData';
 import {
-  filterCafeProducts,
-  formatInr,
-  getTodaysSpecial,
-  stepReviewIndex,
-} from './cafeLogic';
+  ALL_KREM_ITEMS,
+  BABONS_CAFE_INFO,
+  COFFEE_MENU,
+  HERO_OPENING_CARDS,
+  SLUSH_MENU,
+  SOFT_SERVE_MENU,
+  WARM_ROLLS,
+} from '../data/cafeData';
+import { filterKremMenu, formatInr, getItemPriceSummary } from './cafeLogic';
 
-test('filterCafeProducts filters Tea, Coffee, and Snacks accurately', () => {
-  const teas = filterCafeProducts(CAFE_PRODUCTS, 'Tea', '');
-  assert.ok(teas.length >= 3);
-  assert.ok(teas.every((item) => item.category === 'Tea'));
+test('filterKremMenu filters Warm, Frosty, and search terms accurately', () => {
+  assert.equal(filterKremMenu(ALL_KREM_ITEMS, 'all', '').length, ALL_KREM_ITEMS.length);
 
-  const coffees = filterCafeProducts(CAFE_PRODUCTS, 'Coffee', '');
-  assert.ok(coffees.length >= 3);
-  assert.ok(coffees.every((item) => item.category === 'Coffee'));
+  const warm = filterKremMenu(ALL_KREM_ITEMS, 'warm', '');
+  assert.equal(warm.length, WARM_ROLLS.length + COFFEE_MENU.length);
+  assert.ok(warm.some((item) => item.name === 'Pistachio Bliss'));
+  assert.ok(warm.some((item) => item.name === 'Affogato'));
 
-  const snacks = filterCafeProducts(CAFE_PRODUCTS, 'Snacks', '');
-  assert.ok(snacks.length >= 4);
-  assert.ok(snacks.every((item) => item.category === 'Snacks'));
+  const frosty = filterKremMenu(ALL_KREM_ITEMS, 'frosty', '');
+  assert.equal(frosty.length, SOFT_SERVE_MENU.length + SLUSH_MENU.length);
+  assert.ok(frosty.some((item) => item.name === 'Twist of the Moment'));
+  assert.ok(frosty.some((item) => item.name === 'Matcha Lemonade'));
 
-  const eggPuffSearch = filterCafeProducts(CAFE_PRODUCTS, 'All', 'egg puff');
-  assert.ok(eggPuffSearch.some((item) => item.id === 'flaky-bakery-egg-puff'));
-
-  const cardamomTea = filterCafeProducts(CAFE_PRODUCTS, 'Tea', 'cardamom');
-  assert.equal(cardamomTea.length, 1);
-  assert.equal(cardamomTea[0].id, 'kulhad-masala-chai');
-
-  const noCrossMatch = filterCafeProducts(CAFE_PRODUCTS, 'Coffee', 'egg puff');
-  assert.equal(noCrossMatch.length, 0);
+  const searchLotus = filterKremMenu(ALL_KREM_ITEMS, 'all', 'lotus');
+  assert.ok(searchLotus.length >= 2);
+  assert.ok(searchLotus.some((item) => item.name === 'Lotus Biscuit'));
+  assert.ok(searchLotus.some((item) => item.name === 'Lotus Cup'));
 });
 
-test('formatInr formats Indian rupee counter prices cleanly', () => {
-  assert.equal(formatInr(30), '₹30');
-  assert.equal(formatInr(105), '₹105');
+test('all Krem Kanel menu categories and Babons Cafe company info remain intact', () => {
+  assert.equal(WARM_ROLLS.length, 7);
+  assert.equal(COFFEE_MENU.length, 8);
+  assert.equal(SOFT_SERVE_MENU.length, 9);
+  assert.equal(SLUSH_MENU.length, 5);
+  assert.equal(HERO_OPENING_CARDS.length, 4);
+
+  assert.equal(BABONS_CAFE_INFO.name, 'Babons Cafe');
+  assert.match(BABONS_CAFE_INFO.fullAddress, /Ramnagar, Agartala, Tripura 799002/);
+  assert.equal(BABONS_CAFE_INFO.phoneDisplay, '+91 70052 65875');
+  assert.equal(BABONS_CAFE_INFO.designerPortfolioUrl, 'https://brinta-deb-portfolio.onrender.com');
+  assert.equal(BABONS_CAFE_INFO.giftPartnerUrl, 'https://desimuchads.in');
 });
 
-test('getTodaysSpecial returns the matching weekday special linked to a valid product', () => {
-  const monday = new Date('2026-12-07T10:00:00');
-  const mondaySpecial = getTodaysSpecial(DAILY_SPECIALS, monday);
-  assert.equal(mondaySpecial.dayIndex, 1);
-  assert.equal(mondaySpecial.dayLabel, 'Monday');
+test('formatInr and getItemPriceSummary format single, add-on, and multi-size prices', () => {
+  assert.equal(formatInr(190), '₹190');
+  assert.equal(formatInr(30, true), '+₹30');
 
-  const saturday = new Date('2026-12-12T17:30:00');
-  const saturdaySpecial = getTodaysSpecial(DAILY_SPECIALS, saturday);
-  assert.equal(saturdaySpecial.dayIndex, 6);
+  const classicVanilla = SOFT_SERVE_MENU.find((i) => i.id === 'soft-vanilla')!;
+  assert.equal(getItemPriceSummary(classicVanilla), '₹130 – ₹160');
 
-  const sunday = new Date('2026-12-13T11:00:00');
-  const sundaySpecial = getTodaysSpecial(DAILY_SPECIALS, sunday);
-  assert.equal(sundaySpecial.dayIndex, 0);
-
-  // Every daily special & patron note must resolve to an existing menu item
-  const productIds = new Set(CAFE_PRODUCTS.map((p) => p.id));
-  for (const special of DAILY_SPECIALS) {
-    assert.ok(productIds.has(special.productId), `Missing product for special ${special.dayLabel}`);
-  }
-  for (const note of PATRON_NOTES) {
-    assert.ok(productIds.has(note.favoriteProductId), `Missing product for patron ${note.name}`);
-  }
-});
-
-test('stepReviewIndex wraps cleanly forward and backward across customer reviews', () => {
-  assert.equal(stepReviewIndex(0, 1, 5), 1);
-  assert.equal(stepReviewIndex(4, 1, 5), 0);
-  assert.equal(stepReviewIndex(0, -1, 5), 4);
-  assert.equal(stepReviewIndex(2, -1, 5), 1);
-  assert.equal(stepReviewIndex(0, 1, 0), 0);
+  const belgianDip = SOFT_SERVE_MENU.find((i) => i.id === 'soft-belgian-dip')!;
+  assert.equal(getItemPriceSummary(belgianDip), '+₹75');
 });

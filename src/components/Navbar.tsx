@@ -1,251 +1,216 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'motion/react';
-import { MapPin, Menu, Phone, Search, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowUpRight, Clock, MapPin, Menu, Phone, X } from 'lucide-react';
 import { BABONS_CAFE_INFO } from '../data/cafeData';
-import { BabonsCrestLogo } from './Decorations';
 
 interface NavbarProps {
-  onTriggerSearch: () => void;
+  onOpenInfoModal: () => void;
 }
 
-const LEFT_LINKS = [
-  { label: 'Special', href: '#special', id: 'special' },
-  { label: 'Menu', href: '#menu', id: 'menu' },
+const NAV_LINKS = [
+  { label: 'Warm Menu', href: '#warm', subtitle: 'Fluffy brioche rolls & espresso' },
+  { label: 'Frosty Menu', href: '#frosty', subtitle: 'Soft serve cones & artisanal slush' },
+  { label: 'About', href: '#about', subtitle: 'Our Ramnagar counter story' },
+  { label: 'Find Us', href: '#visit', subtitle: 'Ronaldsay Road & live map' },
 ];
 
-const RIGHT_LINKS = [
-  { label: 'Favorites', href: '#favorites', id: 'favorites' },
-  { label: 'Visit Us', href: '#visit', id: 'visit' },
-];
-
-const MOBILE_DRAWER_LINKS = [
-  { label: "Today's Special", href: '#special', id: 'special' },
-  { label: 'Menu', href: '#menu', id: 'menu' },
-  { label: 'Customer Favorites', href: '#favorites', id: 'favorites' },
-  { label: 'Gallery', href: '#gallery', id: 'gallery' },
-  { label: 'Visit Us', href: '#visit', id: 'visit' },
-];
-
-const SECTION_IDS = ['specialties', 'special', 'menu', 'favorites', 'gallery', 'visit'];
-
-export const Navbar: React.FC<NavbarProps> = ({ onTriggerSearch }) => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+export const Navbar: React.FC<NavbarProps> = ({ onOpenInfoModal }) => {
   const [isScrolled, setIsScrolled] = useState(false);
-  const [activeSection, setActiveSection] = useState<string>('special');
-
-  const { scrollY, scrollYProgress } = useScroll();
-
-  useMotionValueEvent(scrollY, 'change', (latest) => {
-    setIsScrolled(latest > 40);
-  });
+  const [drawerOpen, setDrawerOpen] = useState(false);
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              setActiveSection(id);
-            }
-          });
-        },
-        { rootMargin: '-28% 0px -54% 0px', threshold: 0.01 }
-      );
-      obs.observe(el);
-      observers.push(obs);
-    });
-    return () => observers.forEach((obs) => obs.disconnect());
+    const onScroll = () => setIsScrolled(window.scrollY > 28);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const renderNavLink = (link: { label: string; href: string; id: string }) => {
-    const isActive = activeSection === link.id;
-    return (
-      <a
-        key={link.href}
-        href={link.href}
-        className={`relative py-1.5 text-[11px] lg:text-xs font-semibold tracking-[0.09em] uppercase transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#E6A454] rounded ${
-          isActive ? 'text-[#E6A454]' : 'text-[#FBF7F1]/85 hover:text-[#E6A454]'
-        }`}
-      >
-        {link.label}
-        {isActive && (
-          <motion.span
-            layoutId="nav-active-brew"
-            transition={{ type: 'spring', stiffness: 360, damping: 30 }}
-            className="absolute bottom-0 left-0 right-0 h-[2px] rounded-full bg-gradient-to-r from-transparent via-[#E6A454] to-transparent"
-          />
-        )}
-      </a>
-    );
-  };
+  // Lock background page scroll and listen for Escape while mobile navigation drawer is open
+  useEffect(() => {
+    if (!drawerOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onEsc = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setDrawerOpen(false);
+    };
+    window.addEventListener('keydown', onEsc);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onEsc);
+    };
+  }, [drawerOpen]);
 
   return (
-    <header
-      className={`sticky top-0 z-40 px-3 sm:px-8 transition-all duration-300 ${
-        isScrolled
-          ? 'pt-[max(0.55rem,env(safe-area-inset-top))] pb-2 bg-gradient-to-b from-[#FBF7F1]/96 via-[#FBF7F1]/80 to-transparent'
-          : 'pt-[max(0.75rem,env(safe-area-inset-top))] sm:pt-4 pb-1'
-      }`}
-    >
-      <nav
-        aria-label="Primary navigation"
-        className={`mx-auto glass-espresso text-[#FBF7F1] rounded-full grid grid-cols-[1fr_auto_1fr] items-center relative transition-all duration-300 ease-out ${
+    <>
+      <header
+        className={`fixed top-0 inset-x-0 z-40 transition-all duration-300 pt-[max(0.6rem,env(safe-area-inset-top))] pb-2.5 sm:py-3.5 px-4 sm:px-8 lg:px-12 ${
           isScrolled
-            ? 'max-w-[720px] h-[52px] px-2.5 sm:px-6 shadow-[0_18px_40px_rgba(14,8,4,0.44)] ring-1 ring-[#E6A454]/22'
-            : 'max-w-[820px] h-[56px] px-3 sm:px-7'
+            ? 'bg-[#F6F5F0]/94 backdrop-blur-md border-b border-[#784B29]/12 shadow-[0_8px_28px_rgba(66,35,14,0.08)]'
+            : 'bg-transparent'
         }`}
       >
-        {/* Subtle brew-fill amber shimmer along inner bottom rim */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-10 bottom-0 h-[1.5px] overflow-hidden rounded-full opacity-80"
-        >
-          <motion.div
-            style={{ scaleX: scrollYProgress }}
-            className="h-full w-full origin-left bg-gradient-to-r from-[#C87A24] via-[#E6A454] to-[#C87A24]"
-          />
-        </div>
-
-        {/* LEFT COLUMN: Mobile menu toggle OR Desktop symmetric left links + Search */}
-        <div className="flex items-center justify-start gap-2 sm:gap-3">
-          {/* Mobile Menu Button (44x44 touch target) */}
-          <button
-            type="button"
-            onClick={() => setMobileMenuOpen((prev) => !prev)}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileMenuOpen}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-[#FEF4E8] hover:bg-white/10 active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-[#D98E32]"
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-
-          {/* Desktop Left Utility + Symmetrical Links aligned cleanly toward center */}
-          <div className="hidden md:flex items-center w-full justify-between pr-5 lg:pr-7">
-            <button
-              type="button"
-              onClick={onTriggerSearch}
-              aria-label="Search Babons Cafe menu"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full text-[#F5C17A] hover:bg-white/10 transition-colors focus-visible:outline-2 focus-visible:outline-[#D98E32]"
-            >
-              <Search className="w-4 h-4" />
-            </button>
-
-            <div className="flex items-center gap-7 lg:gap-9">
-              {LEFT_LINKS.map(renderNavLink)}
-            </div>
-          </div>
-        </div>
-
-        {/* CENTER COLUMN: Perfectly Centered Vintage Babons Cafe Crest */}
-        <div className="relative flex items-center justify-center w-[70px] sm:w-[78px] h-full">
-          <motion.a
+        <div className="mx-auto max-w-[1360px] flex items-center justify-between gap-4 sm:gap-8">
+          {/* Zone 1: Single-line Display Brand Wordmark */}
+          <a
             href="#top"
-            aria-label="Babons Cafe home"
-            animate={{ scale: isScrolled ? 0.88 : 1 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="absolute top-1/2 -translate-y-1/2 flex items-center justify-center hover:scale-105 active:scale-95 transition-transform focus-visible:outline-2 focus-visible:outline-[#D98E32] rounded-full"
+            className="font-display text-[1.45rem] sm:text-[1.7rem] font-black tracking-[-0.02em] text-[#784B29] whitespace-nowrap shrink-0 hover:text-[#FE750C] transition-colors focus-visible:outline-2 focus-visible:outline-[#784B29] rounded py-1"
           >
-            <BabonsCrestLogo className="w-[64px] h-[64px] sm:w-[74px] sm:h-[74px] drop-shadow-[0_6px_14px_rgba(18,8,3,0.45)]" />
-          </motion.a>
-        </div>
+            Babons Cafe
+          </a>
 
-        {/* RIGHT COLUMN: Mobile Search + Maps OR Desktop symmetric right links + Maps */}
-        <div className="flex items-center justify-end gap-1.5 sm:gap-2">
-          {/* Desktop Symmetrical Right Links + Maps Pin */}
-          <div className="hidden md:flex items-center w-full justify-between pl-5 lg:pl-7">
-            <div className="flex items-center gap-7 lg:gap-9">
-              {RIGHT_LINKS.map(renderNavLink)}
-            </div>
+          {/* Zone 2: Clean Single-Line Nav Links (Desktop) */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden md:flex items-center gap-7 text-[13px] font-bold uppercase tracking-[0.12em] text-[#784B29]"
+          >
+            {NAV_LINKS.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="relative py-1 whitespace-nowrap shrink-0 hover:text-[#FE750C] transition-colors after:content-[''] after:absolute after:left-0 after:bottom-0 after:h-[2px] after:w-0 after:bg-[#FE750C] after:transition-all hover:after:w-full"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
 
-            <a
-              href={BABONS_CAFE_INFO.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Babons Cafe on Google Maps"
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#D98E32] text-[#24130A] hover:bg-[#E49D43] transition-colors shadow-sm focus-visible:outline-2 focus-visible:outline-[#FEF4E8]"
-            >
-              <MapPin className="w-4 h-4" />
-            </a>
-          </div>
-
-          {/* Mobile Right Quick Icons (40x40 crisp touch targets) */}
-          <div className="flex md:hidden items-center gap-1.5">
+          {/* Zone 3: Single Primary Action + Mobile Menu Trigger (44px+ touch targets) */}
+          <div className="flex items-center gap-2 shrink-0">
             <button
               type="button"
-              onClick={onTriggerSearch}
-              aria-label="Search Babons Cafe menu"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full text-[#F5C17A] hover:bg-white/10 active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-[#D98E32]"
+              onClick={onOpenInfoModal}
+              className="h-11 sm:h-10 px-4 sm:px-5 rounded-full bg-[#784B29] hover:bg-[#42230E] text-[#F2E5BC] text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.12em] whitespace-nowrap shrink-0 transition-colors active:scale-[0.97] shadow-sm focus-visible:outline-2 focus-visible:outline-[#784B29]"
             >
-              <Search className="w-4 h-4" />
+              Hours &amp; Info
             </button>
 
-            <a
-              href={BABONS_CAFE_INFO.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Open Babons Cafe on Google Maps"
-              className="inline-flex items-center justify-center w-10 h-10 rounded-full bg-[#D98E32] text-[#24130A] hover:bg-[#E49D43] active:scale-95 transition-all focus-visible:outline-2 focus-visible:outline-[#FEF4E8]"
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open mobile menu"
+              aria-expanded={drawerOpen}
+              aria-controls="mobile-nav-panel"
+              className="md:hidden w-11 h-11 rounded-full border border-[#784B29]/25 bg-[#F6F5F0]/95 text-[#784B29] inline-flex items-center justify-center active:scale-95 transition-transform shadow-xs"
             >
-              <MapPin className="w-4 h-4" />
-            </a>
+              <Menu className="w-5 h-5" aria-hidden="true" />
+            </button>
           </div>
         </div>
-      </nav>
+      </header>
 
-      {/* Mobile animated frosted glass slide-down drawer */}
+      {/* Mobile Slide-Over Navigation Panel (Thumb-Ergonomic Sheet with Backdrop & Safe-Area Support) */}
       <AnimatePresence>
-        {mobileMenuOpen && (
+        {drawerOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
-            className="md:hidden mt-2.5 mx-auto max-w-[820px] rounded-2xl glass-espresso text-[#FEF4E8] p-4 shadow-2xl"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            onClick={() => setDrawerOpen(false)}
+            className="fixed inset-0 z-50 bg-[#42230E]/65 backdrop-blur-sm flex justify-end md:hidden"
           >
-            <div className="flex flex-col gap-1">
-              {MOBILE_DRAWER_LINKS.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`py-3 px-4 rounded-xl text-sm font-semibold tracking-wide transition-colors flex items-center justify-between ${
-                    activeSection === link.id
-                      ? 'bg-[#E6A454]/18 text-[#E6A454]'
-                      : 'text-[#FBF7F1] hover:bg-white/10'
-                  }`}
+            <motion.aside
+              id="mobile-nav-panel"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Mobile navigation"
+              onClick={(e) => e.stopPropagation()}
+              initial={{ x: '100%' }}
+              animate={{ x: '0%' }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+              className="w-[88vw] max-w-[380px] h-[100dvh] bg-[#784B29] text-[#F2E5BC] rounded-l-[28px] shadow-[-16px_0_48px_rgba(36,17,6,0.45)] flex flex-col overflow-y-auto px-5 pt-[max(1.1rem,env(safe-area-inset-top))] pb-[max(1.4rem,env(safe-area-inset-bottom))]"
+            >
+              {/* Panel Top Bar */}
+              <div className="flex items-center justify-between gap-3 pb-5 border-b border-[#F2E5BC]/18">
+                <div>
+                  <span className="font-display text-2xl font-black text-[#F2E5BC] leading-none block">
+                    Babons <span className="italic">Cafe</span>
+                  </span>
+                  <p className="text-[11px] font-bold uppercase tracking-[0.14em] text-[#FFDBC6]/85 mt-1">
+                    Ramnagar, Agartala
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDrawerOpen(false)}
+                  aria-label="Close mobile menu"
+                  className="w-11 h-11 rounded-full bg-[#F2E5BC] text-[#784B29] inline-flex items-center justify-center active:scale-95 transition-transform shrink-0"
                 >
-                  <span>{link.label}</span>
-                  {activeSection === link.id && (
-                    <span className="text-[11px] font-medium text-[#E6A454]">Current</span>
-                  )}
-                </a>
-              ))}
-            </div>
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </button>
+              </div>
 
-            <div className="mt-3 pt-3 border-t border-[#FBF7F1]/12 grid grid-cols-2 gap-2.5">
-              <a
-                href={BABONS_CAFE_INFO.phoneHref}
-                className="h-11 rounded-xl bg-[#FBF7F1]/10 hover:bg-[#FBF7F1]/15 text-[#FBF7F1] text-xs font-semibold inline-flex items-center justify-center gap-2"
-              >
-                <Phone className="w-3.5 h-3.5 text-[#E6A454]" />
-                <span>Call Cafe</span>
-              </a>
-              <a
-                href={BABONS_CAFE_INFO.googleMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-11 rounded-xl bg-[#E6A454] text-[#140D09] text-xs font-bold inline-flex items-center justify-center gap-2"
-              >
-                <MapPin className="w-3.5 h-3.5" />
-                <span>Directions</span>
-              </a>
-            </div>
+              {/* Quick-Jump Section Links with Subtitles & Generous Touch Targets */}
+              <nav aria-label="Mobile sections" className="py-5 flex flex-col gap-2">
+                {NAV_LINKS.map((link, idx) => (
+                  <motion.a
+                    key={link.href}
+                    href={link.href}
+                    onClick={() => setDrawerOpen(false)}
+                    initial={{ opacity: 0, x: 18 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      delay: 0.05 + idx * 0.045,
+                      type: 'spring',
+                      stiffness: 280,
+                      damping: 22,
+                    }}
+                    className="group flex items-center justify-between gap-3 rounded-[20px] px-4 py-3.5 min-h-[60px] bg-[#9B663A]/35 hover:bg-[#9B663A]/70 active:scale-[0.98] transition-all"
+                  >
+                    <div>
+                      <span className="font-display text-[1.65rem] font-black text-[#F2E5BC] group-hover:text-white leading-tight block">
+                        {link.label}
+                      </span>
+                      <span className="text-xs font-medium text-[#FFDBC6]/85 block mt-0.5">
+                        {link.subtitle}
+                      </span>
+                    </div>
+                    <ArrowUpRight
+                      className="w-5 h-5 text-[#FFDBC6] shrink-0 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                      aria-hidden="true"
+                    />
+                  </motion.a>
+                ))}
+              </nav>
+
+              {/* Compact Hours Snapshot Card inside Mobile Panel */}
+              <div className="mt-auto space-y-3.5 pt-4 border-t border-[#F2E5BC]/18">
+                <div className="rounded-[20px] bg-[#42230E]/45 p-4 space-y-1.5 text-xs">
+                  <p className="inline-flex items-center gap-1.5 text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#BED9EB]">
+                    <Clock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Opening Hours</span>
+                  </p>
+                  <p className="font-bold text-[#F2E5BC] tabular-nums">
+                    Mon – Sat: 10:00 AM – 2:00 PM · 5:00 PM – 10:00 PM
+                  </p>
+                  <p className="text-[#FFDBC6]/85 font-semibold">Sunday: Closed</p>
+                </div>
+
+                {/* One-Tap Thumb Actions */}
+                <div className="grid grid-cols-2 gap-2.5">
+                  <a
+                    href={BABONS_CAFE_INFO.phoneHref}
+                    className="min-h-[48px] px-3 rounded-full bg-[#F2E5BC] text-[#784B29] font-extrabold text-xs uppercase tracking-[0.1em] inline-flex items-center justify-center gap-1.5 active:scale-95 transition-transform"
+                  >
+                    <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Call Cafe</span>
+                  </a>
+                  <a
+                    href={BABONS_CAFE_INFO.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="min-h-[48px] px-3 rounded-full border-2 border-[#F2E5BC]/55 text-[#F2E5BC] font-extrabold text-xs uppercase tracking-[0.1em] inline-flex items-center justify-center gap-1.5 active:scale-95 transition-transform"
+                  >
+                    <MapPin className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>Directions</span>
+                  </a>
+                </div>
+              </div>
+            </motion.aside>
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 };

@@ -1,5 +1,10 @@
-export type MenuCategory = 'Tea' | 'Coffee' | 'Snacks';
-export type HeroSpotlightKey = 'tea' | 'coffee' | 'snacks';
+export type KremSectionKey = 'warm' | 'frosty';
+
+export type KremSubcategory =
+  | 'Our Famous Fluffy Rolls'
+  | 'Coffee Menu'
+  | 'Soft Serve Ice Cream'
+  | 'Artisanal Slush';
 
 export interface CafeContactInfo {
   name: string;
@@ -24,101 +29,58 @@ export interface CafeContactInfo {
   giftPartnerUrl: string;
   hours: {
     days: string;
+    shortDay: string;
     slots: string;
   }[];
 }
 
-export interface HeroSpecialty {
-  id: string;
-  key: HeroSpotlightKey;
-  shortLabel: string;
-  menuItemId: string;
-  headlineTop: string;
-  headlineBottom: string;
-  description: string;
-  servingCue: string;
-  priceLabel: string;
-  category: MenuCategory;
-  image: string;
-  imageAlt: string;
-  specPrimaryLabel: string;
-  specPrimaryValue: string;
-  specHouseValue: string;
-  specOriginValue: string;
+export interface KremSizeOption {
+  label: string;
+  price: number;
 }
 
-export interface CafeProduct {
+export interface KremMenuItem {
   id: string;
   name: string;
-  category: MenuCategory;
-  price: number;
-  description: string;
-  servingNote: string;
-  pairingSuggestion: string;
+  section: KremSectionKey;
+  subcategory: KremSubcategory;
+  description?: string;
+  price?: number;
+  isAddon?: boolean;
+  sizes?: KremSizeOption[];
+  highlight?: string;
   ingredients: string[];
   craftNote: string;
-  featured?: boolean;
+  pairingSuggestion: string;
   image: string;
   imageAlt: string;
 }
 
-export interface SignaturePairing {
-  number: string;
-  title: string;
-  detail: string;
-  timeOfDay: string;
-}
-
-export interface GalleryPhoto {
+export interface OpeningHourCard {
   id: string;
-  title: string;
-  caption: string;
-  image: string;
-  imageAlt: string;
-}
-
-export interface PatronNote {
-  id: string;
-  name: string;
-  neighborhood: string;
-  visitFrequency: string;
-  rating: string;
-  quote: string;
-  favoriteItem: string;
-  favoriteProductId: string;
-}
-
-export interface DailySpecial {
-  dayIndex: number; // 0 = Sun, 1 = Mon ... 6 = Sat
+  kicker?: string;
   dayLabel: string;
-  title: string;
-  subtitle: string;
-  description: string;
-  batchWindow: string;
-  pairingItems: string[];
-  counterPrice: number;
-  soloNote: string;
-  productId: string;
-  image: string;
-  imageAlt: string;
-  baristaNote: string;
+  timeLabel: string;
+  subLabel?: string;
+  tone: 'glace' | 'soft-pink';
+  align: 'right' | 'left';
 }
 
 export const IMAGES = {
-  heroCoffeeCup: '/src/assets/images/babon_hero_coffee_cup_1796514625859.jpg',
-  heroMasalaChai: '/src/assets/images/babon_hero_masala_chai_1796514627045.jpg',
-  heroSnacksPlatter: '/src/assets/images/babon_hero_snacks_platter_1796514627689.jpg',
-  steamingCupSplash: '/src/assets/images/babon_steaming_espresso_splash_1796514629463.jpg',
+  heroBrioche: '/src/assets/images/kk_hero_fluffy_brioche_1796690151754.jpg',
+  pistachioLotusRolls: '/src/assets/images/kk_pistachio_lotus_rolls_1796690153283.jpg',
+  latteTiramisu: '/src/assets/images/kk_latte_tiramisu_roll_1796690154209.jpg',
+  softServeSwirl: '/src/assets/images/kk_soft_serve_swirl_1796690154166.jpg',
+  artisanalSlush: '/src/assets/images/kk_artisanal_slush_drinks_1796690156304.jpg',
+  caramelCoulis: '/src/assets/images/kk_caramel_coulis_pour_1796690158203.jpg',
   cafeInterior: '/src/assets/images/babon_cafe_interior_ambience_1796514630218.jpg',
-  teaCoffeePour: '/src/assets/images/babon_tea_coffee_pour_1796514630383.jpg',
-  eggPuffPastry: '/src/assets/images/babons_egg_puff_pastry_1796515404164.jpg',
-  coldCoffeeSwirl: '/src/assets/images/babons_cold_coffee_swirl_1796515405072.jpg',
-  bakerySnacksTray: '/src/assets/images/babons_bakery_snacks_tray_1796515406036.jpg',
+  coldCoffee: '/src/assets/images/babons_cold_coffee_swirl_1796515405072.jpg',
+  hotCoffee: '/src/assets/images/babon_hero_coffee_cup_1796514625859.jpg',
 } as const;
 
 export const BABONS_CAFE_INFO: CafeContactInfo = {
   name: 'Babons Cafe',
-  tagline: 'Aromatic Tea, Handcrafted Coffee & Oven-Fresh Snacks in Ramnagar, Agartala',
+  tagline: 'Whoops— Just way too good.',
   shortAddress: 'Road No. 3, Ronaldsay Road, Ramnagar',
   fullAddress: 'Road Number 3, Ronaldsay Road, Ramnagar, Agartala, Tripura 799002',
   locality: 'Ramnagar, Agartala',
@@ -134,466 +96,557 @@ export const BABONS_CAFE_INFO: CafeContactInfo = {
   },
   rating: '4.9 / 5',
   reviewSummary:
-    'A warm neighborhood tea, coffee, and snacks corner on Ronaldsay Road known for steaming kulhad chai, velvety coffee pours, and crisp bakery egg puffs',
+    'Warm fluffy glazed brioche rolls, velvety specialty coffee, creamy soft serve, and artisanal slushies served daily on Ronaldsay Road, Ramnagar.',
   designerName: 'Brinta Deb',
   designerPortfolioUrl: 'https://brinta-deb-portfolio.onrender.com',
   giftPartnerName: 'Desi Muchads',
   giftPartnerUrl: 'https://desimuchads.in',
   hours: [
-    { days: 'Monday – Saturday (Morning)', slots: '10:00 AM – 2:00 PM' },
-    { days: 'Monday – Saturday (Evening)', slots: '5:00 PM – 10:00 PM' },
-    { days: 'Sunday', slots: 'Closed' },
+    { days: 'Monday', shortDay: 'MON', slots: '10:00 AM – 2:00 PM · 5:00 PM – 10:00 PM' },
+    { days: 'Tuesday', shortDay: 'TUE', slots: '10:00 AM – 2:00 PM · 5:00 PM – 10:00 PM' },
+    { days: 'Wednesday', shortDay: 'WED', slots: '10:00 AM – 2:00 PM · 5:00 PM – 10:00 PM' },
+    { days: 'Thursday', shortDay: 'THU', slots: '10:00 AM – 2:00 PM · 5:00 PM – 10:00 PM' },
+    { days: 'Friday', shortDay: 'FRI', slots: '10:00 AM – 2:00 PM · 5:00 PM – 10:00 PM' },
+    { days: 'Saturday', shortDay: 'SAT', slots: '10:00 AM – 2:00 PM · 5:00 PM – 10:00 PM' },
+    { days: 'Sunday', shortDay: 'SUN', slots: 'Closed' },
   ],
 };
 
-export const HERO_SPECIALTIES: HeroSpecialty[] = [
+// Signature Krem Kanel alternating staggered pastel opening-hours cards with Babons Cafe's real hours
+export const HERO_OPENING_CARDS: OpeningHourCard[] = [
   {
-    id: 'hero-signature-coffee',
-    key: 'coffee',
-    shortLabel: 'Coffee',
-    menuItemId: 'babons-house-coffee',
-    headlineTop: 'Babons Cafe',
-    headlineBottom: 'Tea, Coffee & Snacks',
-    description:
-      'Aromatic Upper Assam masala chai, small-batch roasted coffee pours, and oven-crisp bakery egg puffs served fresh every day on Ronaldsay Road, Agartala.',
-    servingCue: 'Tea, coffee & hot snacks brewed fresh morning and evening',
-    priceLabel: 'Served from ₹25',
-    category: 'Coffee',
-    image: IMAGES.heroCoffeeCup,
-    imageAlt: 'Tilted takeaway cup of Babons Cafe signature espresso with floating roasted coffee beans',
-    specPrimaryLabel: 'ROAST',
-    specPrimaryValue: '100% Arabica',
-    specHouseValue: 'BABONS CAFE',
-    specOriginValue: 'AGARTALA',
+    id: 'hours-mon-tue',
+    kicker: 'Opening Hours',
+    dayLabel: 'Mon – Tue',
+    timeLabel: '10:00 AM – 2:00 PM',
+    subLabel: 'Evening · 5:00 PM – 10:00 PM',
+    tone: 'glace',
+    align: 'right',
   },
   {
-    id: 'hero-kulhad-chai',
-    key: 'tea',
-    shortLabel: 'Tea',
-    menuItemId: 'kulhad-masala-chai',
-    headlineTop: 'Kulhad Spiced',
-    headlineBottom: 'Assam Masala Tea',
-    description:
-      'Slow-simmered Upper Assam tea infused with crushed green cardamom, pounded ginger, and cinnamon, poured steaming into earthen clay kulhads.',
-    servingCue: 'Slow-boiled copper kettle · Signature Ramnagar tea',
-    priceLabel: '₹40 per kulhad',
-    category: 'Tea',
-    image: IMAGES.heroMasalaChai,
-    imageAlt: 'Earthen clay kulhad filled with frothy golden spiced masala chai beside green cardamom and cinnamon',
-    specPrimaryLabel: 'LEAF',
-    specPrimaryValue: 'Upper Assam',
-    specHouseValue: 'BABONS CAFE',
-    specOriginValue: 'NORTH-EAST',
+    id: 'hours-wed-thu',
+    dayLabel: 'Wed – Thu',
+    timeLabel: '10:00 AM – 2:00 PM',
+    subLabel: 'Evening · 5:00 PM – 10:00 PM',
+    tone: 'soft-pink',
+    align: 'left',
   },
   {
-    id: 'hero-egg-puffs',
-    key: 'snacks',
-    shortLabel: 'Snacks',
-    menuItemId: 'flaky-bakery-egg-puff',
-    headlineTop: 'Oven-Crisp',
-    headlineBottom: 'Egg Puffs & Snacks',
-    description:
-      'Golden, multi-layered flaky puff pastry folded around spiced caramelized onion masala and seasoned egg — pulled warm from the oven for tea time.',
-    servingCue: 'Baked crisp in small trays · Counter favorite',
-    priceLabel: '₹30 per piece',
-    category: 'Snacks',
-    image: IMAGES.eggPuffPastry,
-    imageAlt: 'Two golden flaky bakery egg puffs with spiced onion filling on a stoneware plate',
-    specPrimaryLabel: 'BAKE',
-    specPrimaryValue: 'Oven Fresh',
-    specHouseValue: 'BABONS CAFE',
-    specOriginValue: 'RAMNAGAR',
+    id: 'hours-fri-sat',
+    dayLabel: 'Fri – Sat',
+    timeLabel: '10:00 AM – 2:00 PM',
+    subLabel: 'Evening · 5:00 PM – 10:00 PM',
+    tone: 'glace',
+    align: 'right',
+  },
+  {
+    id: 'hours-sun',
+    dayLabel: 'Sunday',
+    timeLabel: 'Closed',
+    subLabel: 'Resting the ovens for Monday morning',
+    tone: 'soft-pink',
+    align: 'left',
   },
 ];
 
-export const SIGNATURE_SHOWCASE_IDS = [
-  'kulhad-masala-chai',
-  'caramel-cold-coffee',
-  'flaky-bakery-egg-puff',
-] as const;
-
-export const SIGNATURE_PAIRINGS: SignaturePairing[] = [
+export const WARM_ROLLS: KremMenuItem[] = [
   {
-    number: '01',
-    title: 'Adrak Cutting Tea & Flaky Egg Puff',
-    detail: 'Brisk ginger-simmered Assam tea matched with shatteringly crisp layered bakery egg puff.',
-    timeOfDay: 'Morning & 5 PM Batch',
+    id: 'roll-classic',
+    name: 'Classic',
+    section: 'warm',
+    subcategory: 'Our Famous Fluffy Rolls',
+    description: 'Vanilla Cream Cheese Frosting',
+    price: 190,
+    highlight: 'House Icon',
+    ingredients: [
+      '24-hour cold-fermented butter brioche',
+      'Ceylon cinnamon brown-sugar swirl',
+      'Madagascar vanilla bean cream cheese glaze',
+    ],
+    craftNote:
+      'Pulled pillowy-soft from our Ramnagar oven and generously swirled with warm vanilla cream cheese frosting.',
+    pairingSuggestion: 'Pairs like magic with a hot Cortado or Classic Vanilla soft serve.',
+    image: IMAGES.heroBrioche,
+    imageAlt: 'Classic fluffy cinnamon brioche roll drizzled with vanilla cream cheese frosting',
   },
   {
-    number: '02',
-    title: 'Kulhad Masala Tea & Butter Bun Maska',
-    detail: 'Steaming terracotta chai alongside pillow-soft griddled bun brushed with whipped butter.',
-    timeOfDay: 'Evening Adda Classic',
+    id: 'roll-pistachio',
+    name: 'Pistachio Bliss',
+    section: 'warm',
+    subcategory: 'Our Famous Fluffy Rolls',
+    description: 'Pistachio butter and crushed pistachios',
+    price: 230,
+    highlight: 'Fan Favorite',
+    ingredients: [
+      'Warm fluffy cinnamon brioche',
+      'House-roasted emerald pistachio butter',
+      'Crunchy toasted Sicilian pistachio crumble',
+      'Touch of flaky sea salt',
+    ],
+    craftNote:
+      'Slow-ground pistachio praline cascades over our warm brioche spiral for a rich, nutty melt-in-your-mouth finish.',
+    pairingSuggestion: 'Enjoy alongside an Espresso or icy Matcha Lemonade slush.',
+    image: IMAGES.pistachioLotusRolls,
+    imageAlt: 'Fluffy brioche roll topped with glossy green pistachio butter and crushed pistachios',
   },
   {
-    number: '03',
-    title: 'Caramel Cold Coffee & Grilled Paneer Sandwich',
-    detail: 'Chilled velvety espresso swirl paired with char-toasted spiced cottage cheese wedges.',
-    timeOfDay: 'All-Day Crowd Favorite',
+    id: 'roll-lotus',
+    name: 'Lotus Biscuit',
+    section: 'warm',
+    subcategory: 'Our Famous Fluffy Rolls',
+    description: 'Lotus cream and Lotus biscuit crumble',
+    price: 210,
+    ingredients: [
+      'Pillowy cinnamon brioche roll',
+      'Warm melted Lotus Biscoff cookie butter',
+      'Caramelized Lotus biscuit crumble',
+    ],
+    craftNote:
+      'Double-layered with silky caramelized speculoos spread and finished with a crisp biscuit crunch.',
+    pairingSuggestion: 'Try it with a cold Lotus Cup or velvety Flat Latte.',
+    image: IMAGES.pistachioLotusRolls,
+    imageAlt: 'Warm cinnamon brioche coated in golden Lotus cream and biscuit crumble',
+  },
+  {
+    id: 'roll-tiramisu',
+    name: 'Tiramisu',
+    section: 'warm',
+    subcategory: 'Our Famous Fluffy Rolls',
+    description: 'Cream cheese icing, espresso and cocoa',
+    price: 210,
+    ingredients: [
+      'Brioche brushed with fresh espresso syrup',
+      'Whipped mascarpone cream cheese icing',
+      'Dutch-processed dark cocoa dusting',
+    ],
+    craftNote:
+      'Every coffee lover’s dream — delicate espresso soak meets cloud-like mascarpone frosting and bitter cocoa.',
+    pairingSuggestion: 'Perfected next to a double Allongé or Affogato.',
+    image: IMAGES.latteTiramisu,
+    imageAlt: 'Cocoa-dusted tiramisu brioche roll beside a ceramic cup of microfoam latte',
+  },
+  {
+    id: 'roll-moment',
+    name: 'Fluffy Roll of the Moment',
+    section: 'warm',
+    subcategory: 'Our Famous Fluffy Rolls',
+    description: 'Ask at the counter for today’s rotating baker special',
+    price: 210,
+    ingredients: [
+      'Signature soft brioche dough',
+      'Seasonal fruit compote or small-batch praline glaze',
+      'Daily counter garnish',
+    ],
+    craftNote:
+      'Our pastry team invents a playful new flavor glaze every week in small batches until sold out.',
+    pairingSuggestion: 'Pair with a Cappuccino or our Twist of the Moment cone.',
+    image: IMAGES.heroBrioche,
+    imageAlt: 'Seasonal small-batch glazed brioche roll at Babons Cafe',
+  },
+  {
+    id: 'roll-box-4',
+    name: '4 Sweet Rolls',
+    section: 'warm',
+    subcategory: 'Our Famous Fluffy Rolls',
+    description: 'Mix & match any four fluffy rolls to share',
+    price: 720,
+    ingredients: ['Any 4 signature or seasonal fluffy brioche rolls', 'Keepsake bakery take-out box'],
+    craftNote: 'Packed warm straight from the cooling rack — ideal for evening adda in Agartala.',
+    pairingSuggestion: 'Grab two Iced Lattes or Artisanal Slushies to go with the box.',
+    image: IMAGES.heroBrioche,
+    imageAlt: 'Box of four freshly glazed fluffy cinnamon rolls',
+  },
+  {
+    id: 'roll-box-6',
+    name: '6 Sweet Rolls',
+    section: 'warm',
+    subcategory: 'Our Famous Fluffy Rolls',
+    description: 'The full take-out party box of six warm rolls',
+    price: 1050,
+    ingredients: ['Any 6 signature or seasonal fluffy brioche rolls', 'Full counter bakery box'],
+    craftNote: 'Our most joyful share box — zero compromises, every glaze on the table.',
+    pairingSuggestion: 'Best enjoyed warm within 30 minutes or gently reheated for 15 seconds.',
+    image: IMAGES.pistachioLotusRolls,
+    imageAlt: 'Assorted gourmet glazed brioche rolls for sharing',
   },
 ];
 
-export const CAFE_PRODUCTS: CafeProduct[] = [
+export const COFFEE_MENU: KremMenuItem[] = [
   {
-    id: 'kulhad-masala-chai',
-    name: 'Kulhad Spiced Masala Chai',
-    category: 'Tea',
-    price: 40,
-    description:
-      'Signature Ramnagar clay-cup tea simmered with Upper Assam leaf, fresh crushed ginger, and green cardamom.',
-    servingNote: 'Earthen kulhad · House icon',
-    pairingSuggestion: 'Best enjoyed with Flaky Bakery Egg Puff or Bun Maska',
-    ingredients: ['Upper Assam CTC leaf', 'Green cardamom pods', 'Pounded ginger & cinnamon', 'Full-cream simmered milk'],
-    craftNote: 'Poured piping hot into kiln-baked clay kulhads for that unmistakable smoky terracotta fragrance.',
-    featured: true,
-    image: IMAGES.heroMasalaChai,
-    imageAlt: 'Steaming terracotta kulhad filled with spiced Indian masala chai',
+    id: 'coffee-latte',
+    name: 'Latte',
+    section: 'warm',
+    subcategory: 'Coffee Menu',
+    price: 160,
+    ingredients: ['Double house espresso', 'Silky steamed milk (12 oz)'],
+    craftNote: 'Velvety microfoam poured over sweet, nutty medium-roast espresso.',
+    pairingSuggestion: 'Classic match for our Vanilla Classic or Lotus Biscuit roll.',
+    image: IMAGES.latteTiramisu,
+    imageAlt: 'Creamy specialty latte art served in stoneware cup',
   },
   {
-    id: 'ginger-kadak-chai',
-    name: 'Adrak Kadak Cutting Tea',
-    category: 'Tea',
+    id: 'coffee-cappuccino',
+    name: 'Cappuccino',
+    section: 'warm',
+    subcategory: 'Coffee Menu',
+    price: 150,
+    ingredients: ['Double shot espresso', 'Rich textured milk foam'],
+    craftNote: 'Balanced, aromatic, and crowned with glossy cappuccino foam.',
+    pairingSuggestion: 'Ideal morning companion to Pistachio Bliss.',
+    image: IMAGES.hotCoffee,
+    imageAlt: 'Hot cappuccino with thick silky foam',
+  },
+  {
+    id: 'coffee-cortado',
+    name: 'Cortado',
+    section: 'warm',
+    subcategory: 'Coffee Menu',
+    price: 130,
+    ingredients: ['Equal parts double espresso & warm textured milk'],
+    craftNote: 'Punchy espresso sweetness softened by just the right touch of velvety milk.',
+    pairingSuggestion: 'Cuts cleanly through rich Tiramisu frosting.',
+    image: IMAGES.hotCoffee,
+    imageAlt: 'Balanced espresso cortado cup',
+  },
+  {
+    id: 'coffee-espresso',
+    name: 'Espresso',
+    section: 'warm',
+    subcategory: 'Coffee Menu',
+    price: 95,
+    ingredients: ['100% Arabica freshly ground double espresso'],
+    craftNote: 'Syrupy tiger-striped crema with roasted hazelnut and dark cocoa notes.',
+    pairingSuggestion: 'Sip alongside any warm glazed brioche.',
+    image: IMAGES.hotCoffee,
+    imageAlt: 'Rich double shot espresso with golden crema',
+  },
+  {
+    id: 'coffee-allonge',
+    name: 'Allongé',
+    section: 'warm',
+    subcategory: 'Coffee Menu',
+    price: 95,
+    ingredients: ['Long-pulled smooth Arabica espresso'],
+    craftNote: 'Lighter, bright, and gently aromatic for slow sipping on Ronaldsay Road.',
+    pairingSuggestion: 'Pairs wonderfully with a Lotus Biscuit roll.',
+    image: IMAGES.hotCoffee,
+    imageAlt: 'Freshly brewed aromatic espresso allongé',
+  },
+  {
+    id: 'coffee-americano',
+    name: 'Americano',
+    section: 'warm',
+    subcategory: 'Coffee Menu',
+    price: 95,
+    ingredients: ['Double espresso', 'Filtered hot water (12 oz)'],
+    craftNote: 'Clean, crisp, and full-bodied from first sip to last.',
+    pairingSuggestion: 'Great with our 4 Sweet Rolls share box.',
+    image: IMAGES.hotCoffee,
+    imageAlt: 'Fresh hot Americano coffee',
+  },
+  {
+    id: 'coffee-affogato',
+    name: 'Affogato',
+    section: 'warm',
+    subcategory: 'Coffee Menu',
+    price: 175,
+    highlight: 'Hot Meets Cold',
+    ingredients: ['Hot double espresso', 'Swirl of Classic Vanilla soft serve'],
+    craftNote: 'Piping-hot espresso drowned over our frosty creamy vanilla soft serve.',
+    pairingSuggestion: 'Pure dessert magic — add a Belgian chocolate dip spoon!',
+    image: IMAGES.caramelCoulis,
+    imageAlt: 'Creamy vanilla soft serve drowned in dark espresso and chocolate',
+  },
+  {
+    id: 'coffee-alt-milk',
+    name: 'Alternative Milk',
+    section: 'warm',
+    subcategory: 'Coffee Menu',
+    description: 'Oat or Almond – Your Choice!',
     price: 30,
-    description:
-      'Strong, brisk Assam brew boiled extra long with freshly pounded ginger for bold everyday refreshment.',
-    servingNote: 'Hot · Everyday Ramnagar favorite',
-    pairingSuggestion: 'Best enjoyed with Masala Veg Puff Patties',
-    ingredients: ['Strong Assam tea', 'Freshly grated ginger root', 'Simmered milk'],
-    craftNote: 'No powders or syrups — only real pounded ginger steeped slowly until the liquor turns deep copper.',
-    image: IMAGES.heroMasalaChai,
-    imageAlt: 'Steaming cup of strong ginger cutting tea',
+    isAddon: true,
+    ingredients: ['Barista-grade creamy oat milk or roasted almond milk'],
+    craftNote: 'Steams silky smooth for lattes, cappuccinos, and iced drinks.',
+    pairingSuggestion: 'Add to any hot coffee or milkshake.',
+    image: IMAGES.coldCoffee,
+    imageAlt: 'Creamy oat and almond milk coffee swirl',
+  },
+];
+
+export const SOFT_SERVE_MENU: KremMenuItem[] = [
+  {
+    id: 'soft-twist',
+    name: 'Twist of the Moment',
+    section: 'frosty',
+    subcategory: 'Soft Serve Ice Cream',
+    description: 'Vanilla + fruity soft sorbet – One size only',
+    price: 180,
+    highlight: 'Bestseller',
+    ingredients: ['Velvety Madagascar vanilla soft serve', 'Rotating bright fruit sorbet twist'],
+    craftNote:
+      'Half creamy vanilla cloud, half zingy fruit sorbet spun tall into a crisp waffle cone.',
+    pairingSuggestion: 'Add a Sugar Cone upgrade or enjoy straight from the counter.',
+    image: IMAGES.softServeSwirl,
+    imageAlt: 'Swirled vanilla and berry sorbet twist soft serve cone',
   },
   {
-    id: 'tripura-honey-lemon-tea',
-    name: 'Tripura Honey Lemon Tea',
-    category: 'Tea',
-    price: 55,
-    description:
-      'Bright amber regional tea liquor balanced with raw forest honey and a fragrant squeeze of local Gondhoraj lime.',
-    servingNote: 'Hot · Refreshing & light',
-    pairingSuggestion: 'Best enjoyed with Golden Herb Vegetable Cutlets',
-    ingredients: ['Regional whole-leaf tea', 'Raw forest honey', 'Fragrant Gondhoraj lime'],
-    craftNote: 'Steeped gently for a clean citrus lift — ideal after a busy Agartala afternoon.',
-    image: IMAGES.teaCoffeePour,
-    imageAlt: 'Glass teapot of glowing amber tea on wooden cafe table',
+    id: 'soft-vanilla',
+    name: 'Classic Vanilla',
+    section: 'frosty',
+    subcategory: 'Soft Serve Ice Cream',
+    sizes: [
+      { label: 'Small (3 swirls)', price: 130 },
+      { label: 'Medium (4 swirls)', price: 160 },
+    ],
+    ingredients: ['Fresh dairy cream', 'Real vanilla bean specks', 'Crisp cone or cup'],
+    craftNote: 'Ultra-smooth, never icy, spun fresh to order in generous glossy swirls.',
+    pairingSuggestion: 'Dip it in Dark Chocolate or Pistachio Belgian Dip!',
+    image: IMAGES.softServeSwirl,
+    imageAlt: 'Classic creamy vanilla soft-serve ice cream cone',
   },
   {
-    id: 'babons-house-coffee',
-    name: 'Babons House Brew Coffee',
-    category: 'Coffee',
+    id: 'soft-vegan',
+    name: 'Vegan Delight',
+    section: 'frosty',
+    subcategory: 'Soft Serve Ice Cream',
+    sizes: [
+      { label: 'Small (2 swirls)', price: 130 },
+      { label: 'Medium (3 swirls)', price: 185 },
+    ],
+    ingredients: ['100% plant-based coconut-oat soft serve base', 'Pure vanilla extract'],
+    craftNote: 'Unbelievably creamy dairy-free soft serve that tastes pure indulgence.',
+    pairingSuggestion: 'Top with Lotus crumble or pair with a fruit slush.',
+    image: IMAGES.softServeSwirl,
+    imageAlt: 'Plant-based creamy vegan soft serve swirl',
+  },
+  {
+    id: 'soft-sugar-cone',
+    name: 'Sugar Cone',
+    section: 'frosty',
+    subcategory: 'Soft Serve Ice Cream',
+    description: 'Extra',
+    price: 30,
+    isAddon: true,
+    ingredients: ['Crisp toasted golden waffle sugar cone'],
+    craftNote: 'Fresh crunch down to the very last bite.',
+    pairingSuggestion: 'Upgrade any Small or Medium soft serve.',
+    image: IMAGES.softServeSwirl,
+    imageAlt: 'Crispy golden waffle sugar cone',
+  },
+  {
+    id: 'soft-belgian-dip',
+    name: 'Belgian Dip',
+    section: 'frosty',
+    subcategory: 'Soft Serve Ice Cream',
+    description: 'Dark chocolate, milk chocolate, pistachio or other',
     price: 75,
-    description:
-      'Velvety medium-dark roast espresso whipped to a rich golden crema and folded with steamed farm milk.',
-    servingNote: 'Hot · Freshly ground Arabica',
-    pairingSuggestion: 'Best enjoyed with Irani Butter Bun Maska',
-    ingredients: ['Medium-dark Arabica beans', 'Steamed velvety milk', 'Light raw sugar option'],
-    craftNote: 'Pulled fresh per cup with balanced chocolatey warmth and zero burnt bitterness.',
-    featured: true,
-    image: IMAGES.heroCoffeeCup,
-    imageAlt: 'Babons House Brew Coffee in signature craft cup',
+    isAddon: true,
+    ingredients: ['Pure melted Belgian couverture chocolate or pistachio coating'],
+    craftNote: 'Dipped hot so it snaps into a glossy crisp shell around cold soft serve.',
+    pairingSuggestion: 'Must-try on Classic Vanilla or Vegan Delight.',
+    image: IMAGES.caramelCoulis,
+    imageAlt: 'Glossy Belgian chocolate and caramel coulis poured over soft serve',
   },
   {
-    id: 'caramel-cold-coffee',
-    name: 'Classic Caramel Cold Coffee',
-    category: 'Coffee',
-    price: 105,
-    description:
-      'Double-shot chilled espresso swirled with velvety chilled milk, house caramel ribbon, and fine cocoa dust.',
-    servingNote: 'Chilled fluted glass · Bestseller',
-    pairingSuggestion: 'Best enjoyed with Spiced Paneer Grilled Sandwich',
-    ingredients: ['Chilled double espresso', 'House caramelized milk', 'Velvety microfoam', 'Fine dark cocoa'],
-    craftNote: 'Layered slow over ice in tall fluted glasses for that signature silky swirl from first sip to last.',
-    featured: true,
-    image: IMAGES.coldCoffeeSwirl,
-    imageAlt: 'Tall fluted glass of chilled iced caramel cold coffee with milk swirls',
+    id: 'soft-sorbet',
+    name: 'Soft Sorbet',
+    section: 'frosty',
+    subcategory: 'Soft Serve Ice Cream',
+    sizes: [
+      { label: 'Small', price: 115 },
+      { label: 'Medium', price: 145 },
+    ],
+    ingredients: ['Real fruit purée', 'Zesty citrus brightness', 'Zero dairy'],
+    craftNote: 'Refreshing, silky-smooth fruit sorbet spun softly for warm Agartala afternoons.',
+    pairingSuggestion: 'Try it twisted with Classic Vanilla!',
+    image: IMAGES.softServeSwirl,
+    imageAlt: 'Fruity berry soft sorbet swirl',
   },
   {
-    id: 'hazelnut-cappuccino',
-    name: 'Roasted Hazelnut Cappuccino',
-    category: 'Coffee',
-    price: 115,
-    description:
-      'Rich espresso shot infused with warm toasted hazelnut notes and finished with hand-poured microfoam art.',
-    servingNote: 'Hot · Hand-poured latte art',
-    pairingSuggestion: 'Best enjoyed with Flaky Bakery Egg Puff',
-    ingredients: ['Single-origin espresso', 'Toasted hazelnut essence', 'Silky steamed microfoam'],
-    craftNote: 'Poured slowly into heavy stoneware cups to hold heat and nutty aroma throughout your conversation.',
-    image: IMAGES.teaCoffeePour,
-    imageAlt: 'Barista pouring microfoam latte art into dark stoneware mug',
+    id: 'soft-combo',
+    name: 'Brioche Roll & Soft Serve Combo',
+    section: 'frosty',
+    subcategory: 'Soft Serve Ice Cream',
+    description: 'Cinnamon Roll + extra vanilla or vegan soft serve (+₹30)',
+    price: 260,
+    highlight: 'Signature Duo',
+    ingredients: [
+      'Warm glazed cinnamon brioche roll',
+      'Generous swirl of Classic Vanilla or Vegan soft serve',
+    ],
+    craftNote: 'Why choose between warm pastry and cold soft serve when you can have both in one bowl?',
+    pairingSuggestion: 'Add a drizzle of Lotus coulis or a shot of hot espresso.',
+    image: IMAGES.caramelCoulis,
+    imageAlt: 'Warm brioche paired with creamy vanilla soft serve and caramel sauce',
   },
   {
-    id: 'flaky-bakery-egg-puff',
-    name: 'Flaky Bakery Egg Puff',
-    category: 'Snacks',
-    price: 30,
+    id: 'soft-milkshake',
+    name: 'Milkshake',
+    section: 'frosty',
+    subcategory: 'Soft Serve Ice Cream',
     description:
-      'Shatteringly crisp golden puff pastry filled with slow-cooked spiced onion masala and a seasoned boiled egg half.',
-    servingNote: 'Served warm · Counter bestseller',
-    pairingSuggestion: 'Best enjoyed with Adrak Kadak Cutting Tea',
-    ingredients: ['Flaky butter puff pastry', 'Seasoned farm egg', 'Caramelized shallots', 'Crushed black pepper & garam masala'],
-    craftNote: 'Baked in small trays right before the morning and 5 PM rush so every bite stays flaky, never soggy.',
-    featured: true,
-    image: IMAGES.eggPuffPastry,
-    imageAlt: 'Golden flaky bakery egg puffs on a dark ceramic plate',
+      'Made with vanilla or vegan soft serve (+₹30) · Choice of milk (dairy, oat, almond) · Topping of the moment',
+    price: 230,
+    ingredients: [
+      'Classic Vanilla or Vegan soft serve',
+      'Choice of dairy, oat, or almond milk',
+      'Rotating gourmet topping',
+    ],
+    craftNote: 'Spun thick and velvety for effortless sipping on the walk down Ronaldsay Road.',
+    pairingSuggestion: 'Awesome alongside a warm Classic Roll.',
+    image: IMAGES.coldCoffee,
+    imageAlt: 'Thick creamy gourmet milkshake swirled in cup',
   },
   {
-    id: 'spiced-veg-puff',
-    name: 'Masala Veg Puff Patties',
-    category: 'Snacks',
-    price: 25,
-    description:
-      'Golden laminated pastry pockets stuffed with roasted potato, green peas, sweet corn, and toasted cumin spices.',
-    servingNote: 'Vegetarian · Oven baked',
-    pairingSuggestion: 'Best enjoyed with Kulhad Spiced Masala Chai',
-    ingredients: ['Crisp puff pastry', 'Spiced potato & green peas', 'Roasted cumin & coriander', 'House mint dip'],
-    craftNote: 'Light, flaky layers sealed warm and served with our fresh coriander-mint chutney on the side.',
-    image: IMAGES.bakerySnacksTray,
-    imageAlt: 'Crisp bakery veg puffs and savory snacks on a walnut tray',
+    id: 'soft-lotus-cup',
+    name: 'Lotus Cup',
+    section: 'frosty',
+    subcategory: 'Soft Serve Ice Cream',
+    description: 'Vanilla ice cream, Lotus coulis and biscuit',
+    price: 230,
+    ingredients: [
+      'Tall swirls of vanilla soft serve',
+      'Warm golden Lotus Biscoff coulis',
+      'Crushed caramelized Lotus biscuit',
+    ],
+    craftNote: 'Hot caramelized biscuit sauce melts gently into frosty vanilla ridges.',
+    pairingSuggestion: 'Pure bliss with a short black Espresso.',
+    image: IMAGES.caramelCoulis,
+    imageAlt: 'Vanilla ice cream cup topped with golden Lotus coulis and biscuit crumble',
+  },
+];
+
+export const SLUSH_MENU: KremMenuItem[] = [
+  {
+    id: 'slush-matcha',
+    name: 'Matcha Lemonade',
+    section: 'frosty',
+    subcategory: 'Artisanal Slush',
+    sizes: [
+      { label: 'Small (12 oz)', price: 150 },
+      { label: 'Large (16 oz)', price: 195 },
+    ],
+    highlight: 'Crisp & Bright',
+    ingredients: ['Ceremonial green matcha', 'Fresh-squeezed lemon slush', 'Mint sprig & lime'],
+    craftNote: 'Earthy smooth matcha layered over sparkling-tart icy lemonade slush.',
+    pairingSuggestion: 'Crown it with a swirl of Classic Vanilla soft serve (+₹60)!',
+    image: IMAGES.artisanalSlush,
+    imageAlt: 'Vibrant green Matcha Lemonade artisanal slush topped with soft serve',
   },
   {
-    id: 'bun-maska-toast',
-    name: 'Irani Butter Bun Maska',
-    category: 'Snacks',
-    price: 45,
-    description:
-      'Pillow-soft bakery bun lightly griddled on cast iron with generous whipped salted butter and cracked pepper.',
-    servingNote: 'Served hot · Tea-time classic',
-    pairingSuggestion: 'Dip directly into Kulhad Spiced Masala Chai',
-    ingredients: ['Sweetened milk bun', 'Whipped salted butter', 'Freshly cracked black pepper'],
-    craftNote: 'Toasted just enough for golden edges while keeping the center cloud-soft for dunking in hot tea.',
-    image: IMAGES.heroSnacksPlatter,
-    imageAlt: 'Warm toasted butter bun maska with golden crust',
+    id: 'slush-dragonfruit',
+    name: 'Pink Lemonade / Dragon Fruit',
+    section: 'frosty',
+    subcategory: 'Artisanal Slush',
+    sizes: [
+      { label: 'Small (12 oz)', price: 140 },
+      { label: 'Large (16 oz)', price: 185 },
+    ],
+    ingredients: ['Ruby dragon fruit purée', 'Zesty pink lemonade ice', 'Fresh lemon wheel'],
+    craftNote: 'Electric pink, ultra-refreshing, and naturally sweet with crisp citrus zing.',
+    pairingSuggestion: 'Add a Vanilla Soft Serve float for the ultimate sunset treat.',
+    image: IMAGES.artisanalSlush,
+    imageAlt: 'Vivid pink Dragon Fruit Lemonade slush crowned with soft serve',
   },
   {
-    id: 'grilled-paneer-sandwich',
-    name: 'Spiced Paneer Grilled Sandwich',
-    category: 'Snacks',
+    id: 'slush-moment',
+    name: 'Slush of the Moment',
+    section: 'frosty',
+    subcategory: 'Artisanal Slush',
+    sizes: [
+      { label: 'Small (12 oz)', price: 140 },
+      { label: 'Large (16 oz)', price: 185 },
+    ],
+    ingredients: ['Seasonal tropical fruit purée', 'Crushed crystal slush ice'],
+    craftNote: 'A rotating burst of tropical citrus, mango, or berry crafted fresh every week.',
+    pairingSuggestion: 'Ask our counter crew for today’s flavor!',
+    image: IMAGES.artisanalSlush,
+    imageAlt: 'Artisanal seasonal fruit slush cups',
+  },
+  {
+    id: 'slush-add-soft',
+    name: 'Soft Serve Float',
+    section: 'frosty',
+    subcategory: 'Artisanal Slush',
+    description: 'Crown any slush with Classic Vanilla soft serve',
+    price: 60,
+    isAddon: true,
+    ingredients: ['Tall swirl of Classic Vanilla soft serve'],
+    craftNote: 'Turns any frosty slushie into a dreamy creamsicle float.',
+    pairingSuggestion: 'Best on Pink Lemonade / Dragon Fruit.',
+    image: IMAGES.artisanalSlush,
+    imageAlt: 'Slush cup topped with creamy vanilla soft serve',
+  },
+  {
+    id: 'slush-add-vegan',
+    name: 'Vegan Soft Serve Float',
+    section: 'frosty',
+    subcategory: 'Artisanal Slush',
+    description: 'Crown any slush with creamy plant-based soft serve',
     price: 90,
-    description:
-      'Char-grilled café bread layered with marinated cottage cheese, crisp bell peppers, and zesty green chutney.',
-    servingNote: '4 warm triangles · Made to order',
-    pairingSuggestion: 'Best enjoyed with Classic Caramel Cold Coffee',
-    ingredients: ['Soft cottage cheese cubes', 'Green coriander chutney', 'Bell peppers & red onion', 'Butter-toasted bread'],
-    craftNote: 'Pressed to order on our ribbed grill until deep golden lines lock in the warm spiced paneer filling.',
-    image: IMAGES.heroSnacksPlatter,
-    imageAlt: 'Grilled spiced paneer sandwich wedges on wooden board',
-  },
-  {
-    id: 'crispy-veg-cutlet',
-    name: 'Golden Herb Vegetable Cutlets',
-    category: 'Snacks',
-    price: 65,
-    description:
-      'Crunchy crumb-coated beetroot, potato, and roasted spice cutlets served piping hot with fresh mint chutney.',
-    servingNote: '2 crisp cutlets · Evening special',
-    pairingSuggestion: 'Best enjoyed with Tripura Honey Lemon Tea',
-    ingredients: ['Roasted beetroot & potato', 'Toasted bread crumbs', 'Fresh coriander & ginger', 'Chaat spice dust'],
-    craftNote: 'Inspired by classic Bengali cabin-style cutlets — crisp golden crust outside, aromatic vegetable center inside.',
-    image: IMAGES.bakerySnacksTray,
-    imageAlt: 'Crispy golden vegetable cutlets with green chutney',
+    isAddon: true,
+    ingredients: ['Tall swirl of dairy-free Vegan Delight soft serve'],
+    craftNote: '100% dairy-free silky swirl perched atop icy fruit slush.',
+    pairingSuggestion: 'Best on Matcha Lemonade.',
+    image: IMAGES.artisanalSlush,
+    imageAlt: 'Slush cup topped with plant-based vanilla soft serve',
   },
 ];
 
-export const GALLERY_PHOTOS: GalleryPhoto[] = [
+export const ALL_KREM_ITEMS: KremMenuItem[] = [
+  ...WARM_ROLLS,
+  ...COFFEE_MENU,
+  ...SOFT_SERVE_MENU,
+  ...SLUSH_MENU,
+];
+
+export const WARM_TRIPTYCH = [
   {
-    id: 'gallery-interior',
-    title: 'Warm Evening Glow on Ronaldsay Road',
-    caption: 'Amber pendant lights, dark walnut counters, and unhurried Ramnagar tea & coffee conversations.',
-    image: IMAGES.cafeInterior,
-    imageAlt: 'Warm evening interior of Babons Cafe with walnut counter, brass espresso machine, and pendant lamps',
+    src: IMAGES.heroBrioche,
+    alt: 'Warm fluffy cinnamon brioche rolls glistening with vanilla cream cheese frosting',
+    caption: 'Warm Vanilla Glaze',
   },
   {
-    id: 'gallery-snacks-spread',
-    title: 'Fresh Puffs, Patties & Evening Snacks',
-    caption: 'Flaky golden egg puffs, crisp cutlets, and toasted bun maska served warm alongside mint chutney.',
-    image: IMAGES.bakerySnacksTray,
-    imageAlt: 'Evening cafe spread of golden egg puffs, crisp cutlets, toasted bun maska, and tea',
+    src: IMAGES.pistachioLotusRolls,
+    alt: 'Pistachio Bliss and Lotus Biscuit fluffy rolls on parchment paper',
+    caption: 'Pistachio & Lotus',
   },
   {
-    id: 'gallery-pour',
-    title: 'Hand-Poured Coffee & Steeped Tea Pots',
-    caption: 'Velvety microfoam coffee poured fresh beside glowing glass pots of Assam tea.',
-    image: IMAGES.teaCoffeePour,
-    imageAlt: 'Barista pouring latte art beside a glass teapot of Assam tea',
-  },
-  {
-    id: 'gallery-egg-puff',
-    title: 'The Iconic Babons Egg Puff',
-    caption: 'Layered flaky crust with caramelized onion spice — fresh out of the oven every batch.',
-    image: IMAGES.eggPuffPastry,
-    imageAlt: 'Golden flaky egg puff halved on ceramic plate',
+    src: IMAGES.latteTiramisu,
+    alt: 'Microfoam latte art next to cocoa-dusted Tiramisu brioche roll',
+    caption: 'Tiramisu & Latte',
   },
 ];
 
-export const PATRON_NOTES: PatronNote[] = [
+export const FROSTY_TRIPTYCH = [
   {
-    id: 'note-1',
-    name: 'Anirban Debnath',
-    neighborhood: 'Ramnagar Road No. 4',
-    visitFrequency: 'Evening Regular · 2+ Years',
-    rating: '5.0 / 5',
-    quote:
-      'Our everyday 6 PM stop after work. Warm egg puffs and kulhad masala tea here taste consistently fresh, never rushed.',
-    favoriteItem: 'Kulhad Spiced Masala Chai',
-    favoriteProductId: 'kulhad-masala-chai',
+    src: IMAGES.softServeSwirl,
+    alt: 'Vanilla and berry sorbet twist soft serve cone on pastel sky-blue backdrop',
+    caption: 'Twist of the Moment',
   },
   {
-    id: 'note-2',
-    name: 'Sohini Chakraborty',
-    neighborhood: 'Krishnanagar, Agartala',
-    visitFrequency: 'Weekend Regular',
-    rating: '5.0 / 5',
-    quote:
-      'Warm lighting, calm vibe, and genuinely rich caramel cold coffee without being overly sweet. Easily one of the coziest corners on Ronaldsay Road.',
-    favoriteItem: 'Classic Caramel Cold Coffee',
-    favoriteProductId: 'caramel-cold-coffee',
+    src: IMAGES.caramelCoulis,
+    alt: 'Golden caramel Lotus coulis and dark Belgian chocolate pouring over vanilla soft serve',
+    caption: 'Belgian Dip & Coulis',
   },
   {
-    id: 'note-3',
-    name: 'Rituparna Saha',
-    neighborhood: 'College Tilla',
-    visitFrequency: 'Afternoon Visitor',
-    rating: '4.9 / 5',
-    quote:
-      'Stopped by with friends for tea and stayed two hours. The grilled paneer sandwich and crispy puffs arrived steaming hot right off the press.',
-    favoriteItem: 'Spiced Paneer Grilled Sandwich',
-    favoriteProductId: 'grilled-paneer-sandwich',
-  },
-  {
-    id: 'note-4',
-    name: 'Subhajit Roy',
-    neighborhood: 'Melarmath, Agartala',
-    visitFrequency: 'Morning Regular',
-    rating: '5.0 / 5',
-    quote:
-      'Nothing beats the flaky crust on their 10 AM bakery egg puff paired with strong ginger cutting tea before heading to office.',
-    favoriteItem: 'Flaky Bakery Egg Puff',
-    favoriteProductId: 'flaky-bakery-egg-puff',
-  },
-  {
-    id: 'note-5',
-    name: 'Mousumi Bhattacharjee',
-    neighborhood: 'Banamalipur',
-    visitFrequency: 'Evening Adda Regular',
-    rating: '5.0 / 5',
-    quote:
-      'Soft toasted Irani bun maska dipped straight into spiced clay-cup tea — simple, honest flavors crafted with real care.',
-    favoriteItem: 'Irani Butter Bun Maska',
-    favoriteProductId: 'bun-maska-toast',
+    src: IMAGES.artisanalSlush,
+    alt: 'Matcha Lemonade and Pink Dragon Fruit artisanal slushies topped with soft serve',
+    caption: 'Artisanal Slushies',
   },
 ];
 
-export const DAILY_SPECIALS: DailySpecial[] = [
+export const FOOTER_GALLERY = [
   {
-    dayIndex: 1,
-    dayLabel: 'Monday',
-    title: 'Kulhad Cardamom Chai & Warm Egg Puff Duo',
-    subtitle: 'Monday Counter Pour · Ramnagar Classic',
-    description:
-      'Kick off the week with our copper-kettle Upper Assam masala chai poured into a smoky clay kulhad, served alongside an oven-crisp caramelized onion egg puff.',
-    batchWindow: '10:00 AM – 2:00 PM · 5:00 PM – 9:30 PM',
-    pairingItems: ['1 Clay Kulhad Masala Chai', '1 Oven-Fresh Flaky Egg Puff', 'House Mint Chutney'],
-    counterPrice: 65,
-    soloNote: 'Served fresh at the counter while trays stay hot',
-    productId: 'kulhad-masala-chai',
-    image: IMAGES.heroMasalaChai,
-    imageAlt: 'Steaming clay kulhad of spiced Assam masala chai beside green cardamom and cinnamon',
-    baristaNote: 'Extra crushed green cardamom steeped slow in today’s kettle batch.',
+    src: IMAGES.pistachioLotusRolls,
+    alt: 'Freshly glazed pistachio and Lotus brioche rolls at Babons Cafe',
   },
   {
-    dayIndex: 2,
-    dayLabel: 'Tuesday',
-    title: 'Double-Swirl Caramel Cold Coffee & Paneer Grill',
-    subtitle: 'Tuesday House Feature · Chilled & Crisp',
-    description:
-      'Tall fluted glass of slow-swirled double espresso caramel cold coffee paired with char-grilled spiced cottage cheese sandwich triangles.',
-    batchWindow: '10:30 AM – 2:00 PM · 5:00 PM – 9:30 PM',
-    pairingItems: ['1 Classic Caramel Cold Coffee', '4 Grilled Paneer Triangles', 'Fresh Coriander Chutney'],
-    counterPrice: 185,
-    soloNote: 'Prepared to order — chilled glass & crisp grill press',
-    productId: 'caramel-cold-coffee',
-    image: IMAGES.coldCoffeeSwirl,
-    imageAlt: 'Chilled fluted glass of Babons Cafe caramel cold coffee with dark espresso swirls',
-    baristaNote: 'House caramel reduced in small pans this morning for deep roasted notes.',
+    src: IMAGES.softServeSwirl,
+    alt: 'Swirled vanilla and berry soft-serve ice cream cone',
   },
   {
-    dayIndex: 3,
-    dayLabel: 'Wednesday',
-    title: 'Oven-Crisp Bakery Egg Puff & Adrak Cutting Tea',
-    subtitle: 'Wednesday Oven Batch · Midweek Boost',
-    description:
-      'Shatteringly flaky laminated puff pastry filled with peppery onion masala and seasoned egg, matched with brisk ginger-simmered Assam cutting tea.',
-    batchWindow: '10:00 AM – 1:45 PM · 5:00 PM – 9:00 PM',
-    pairingItems: ['1 Flaky Bakery Egg Puff', '1 Adrak Kadak Cutting Tea', 'Cracked Pepper Dust'],
-    counterPrice: 55,
-    soloNote: 'Small oven trays baked fresh at 10 AM and 5 PM sharp',
-    productId: 'flaky-bakery-egg-puff',
-    image: IMAGES.eggPuffPastry,
-    imageAlt: 'Two golden flaky bakery egg puffs with spiced caramelized onion filling',
-    baristaNote: 'Freshly pounded ginger root steeped 18 minutes for a clean copper finish.',
-  },
-  {
-    dayIndex: 4,
-    dayLabel: 'Thursday',
-    title: 'Roasted Hazelnut Cappuccino & Butter Bun Maska',
-    subtitle: 'Thursday Slow Pour · Velvety & Warm',
-    description:
-      'Hand-poured stoneware cappuccino infused with warm roasted hazelnut aroma, served with a cloud-soft cast-iron griddled bun brushed with salted butter.',
-    batchWindow: '10:00 AM – 2:00 PM · 5:00 PM – 9:30 PM',
-    pairingItems: ['1 Roasted Hazelnut Cappuccino', '1 Griddled Butter Bun Maska', 'Cracked Black Pepper'],
-    counterPrice: 150,
-    soloNote: 'Hand-poured microfoam served in pre-warmed stoneware',
-    productId: 'hazelnut-cappuccino',
-    image: IMAGES.teaCoffeePour,
-    imageAlt: 'Barista pouring silky microfoam cappuccino art beside a warm cafe counter',
-    baristaNote: 'Dialed in on our medium-dark Arabica roast for nutty cocoa sweetness.',
-  },
-  {
-    dayIndex: 5,
-    dayLabel: 'Friday',
-    title: 'Babons House Espresso & Herb Vegetable Cutlets',
-    subtitle: 'Friday Evening Adda · Cabin-Style Crisp',
-    description:
-      'Velvety whipped Arabica house brew coffee paired with two crunchy beetroot-and-herb cabin cutlets dusted with roasted chaat spice.',
-    batchWindow: '10:30 AM – 2:00 PM · 5:00 PM – 9:45 PM',
-    pairingItems: ['1 Babons House Brew Coffee', '2 Golden Herb Cutlets', 'Mint & Gondhoraj Dip'],
-    counterPrice: 130,
-    soloNote: 'Crisp evening batch fried to order from 5 PM onward',
-    productId: 'babons-house-coffee',
-    image: IMAGES.bakerySnacksTray,
-    imageAlt: 'Golden evening spread of crispy vegetable cutlets, puffs, and savory bakery snacks',
-    baristaNote: 'Finished with a squeeze of fragrant Tripura Gondhoraj lime on the side.',
-  },
-  {
-    dayIndex: 6,
-    dayLabel: 'Saturday',
-    title: 'Tripura Honey Lemon Tea & Evening Snacks Platter',
-    subtitle: 'Saturday Unwind · Bright & Golden',
-    description:
-      'Glowing amber whole-leaf regional tea balanced with raw forest honey and Gondhoraj lime, paired with warm butter bun maska and flaky veg puff.',
-    batchWindow: '10:00 AM – 2:00 PM · 5:00 PM – 10:00 PM',
-    pairingItems: ['1 Tripura Honey Lemon Tea', '1 Masala Veg Puff', '1 Warm Butter Bun Maska'],
-    counterPrice: 115,
-    soloNote: 'Ideal Saturday evening table spread on Ronaldsay Road',
-    productId: 'tripura-honey-lemon-tea',
-    image: IMAGES.heroSnacksPlatter,
-    imageAlt: 'Evening cafe platter of butter bun maska, crisp snacks, and warm tea pours',
-    baristaNote: 'Steeped gently at 85°C to keep floral honey and citrus aromatics crisp.',
-  },
-  {
-    dayIndex: 0,
-    dayLabel: 'Sunday Preview',
-    title: 'Monday Morning Preview: Kulhad Chai & Flaky Egg Puff',
-    subtitle: 'Closed Sundays · Fresh Trays Return Monday 10 AM',
-    description:
-      'Our counter rests on Sundays so every kettle and oven batch starts fresh Monday morning at 10 AM — featuring clay-cup masala chai and flaky egg puffs.',
-    batchWindow: 'Returns Monday · 10:00 AM – 2:00 PM & 5:00 PM – 10:00 PM',
-    pairingItems: ['1 Clay Kulhad Masala Chai', '1 Oven-Fresh Flaky Egg Puff', 'House Mint Chutney'],
-    counterPrice: 65,
-    soloNote: 'Walk in Monday morning on Road No. 3, Ramnagar',
-    productId: 'kulhad-masala-chai',
-    image: IMAGES.heroMasalaChai,
-    imageAlt: 'Steaming clay kulhad of spiced Assam masala chai beside green cardamom and cinnamon',
-    baristaNote: 'Fresh spice blend ground every Monday morning before first pour.',
+    src: IMAGES.latteTiramisu,
+    alt: 'Specialty latte and Tiramisu brioche on our sunny cafe counter',
   },
 ];

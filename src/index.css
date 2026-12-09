@@ -1,204 +1,242 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Fraunces", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
-
-  --color-roast-950: #140D09;
-  --color-roast-900: #1F140E;
-  --color-roast-800: #2E1D15;
-  --color-roast-frame: #1A110C;
-  --color-linen: #FBF7F1;
-  --color-linen-deep: #F3ECE1;
-  --color-amber-brand: #C87A24;
-  --color-amber-light: #E6A454;
+:root {
+  --color-vanille: #f6f5f0;
+  --color-chocolat: #784b29;
+  --color-espresso: #42230e;
+  --color-canelle: #9b663a;
+  --color-swirl: #8b5a32;
+  --color-creme: #f2e5bc;
+  --color-glace: #bed9eb;
+  --color-soft-pink: #ffdbc6;
+  --color-orange: #fe750c;
+  --bounce-easing: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141 4.4%,
+    0.723 12.9%,
+    0.938,
+    1.077 20.4%,
+    1.121,
+    1.149 24.3%,
+    1.163 27%,
+    1.154 29.9%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.975 57.1%,
+    1.003 76.9%,
+    1
+  );
+  --bounce-more-easing: linear(
+    0,
+    0.009,
+    0.035 2.1%,
+    0.141 4.4%,
+    0.723 12.9%,
+    0.938,
+    1.092 20.4%,
+    1.145,
+    1.179 24.3%,
+    1.195 27%,
+    1.185 29.9%,
+    1.017 43.1%,
+    0.991,
+    0.977 51%,
+    0.975 57.1%,
+    1.003 76.9%,
+    1
+  );
 }
 
 @layer base {
   html {
-    -webkit-text-size-adjust: 100%;
+    background-color: var(--color-vanille);
+    color: var(--color-chocolat);
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
     -webkit-tap-highlight-color: transparent;
   }
 
   body {
-    font-family: var(--font-sans);
-    background-color: #1A110C;
-    color: #1F140E;
-    overscroll-behavior-y: none;
-  }
-
-  h1, h2, h3 {
-    text-wrap: balance;
-  }
-
-  button, a {
-    touch-action: manipulation;
+    background-color: var(--color-vanille);
+    color: var(--color-chocolat);
+    overflow-x: clip;
   }
 }
 
 .font-display {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: 'SOFT' 100, 'WONK' 1;
 }
 
-/* Keep .font-script alias mapped cleanly to editorial Fraunces italic for legacy utility calls */
-.font-script {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
-  letter-spacing: -0.025em;
+.font-sans {
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
-.tabular-nums {
-  font-variant-numeric: tabular-nums;
+/* Signature Krem & Kanel rounded-[30px] editorial framing */
+.kk-photo-frame {
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 24px 56px rgba(66, 35, 14, 0.14);
 }
 
-/* Hide scrollbars cleanly for mobile horizontal snap carousels */
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+.kk-photo-frame-dark {
+  border-radius: 30px;
+  overflow: hidden;
+  box-shadow: 0 26px 60px rgba(36, 17, 6, 0.3);
 }
+
+/* Exact Krem & Kanel tilted orange About stamp */
+.kk-about-stamp {
+  border: 5px solid var(--color-orange);
+  border-radius: 12px;
+  transform: rotate(-3.72deg);
+}
+
+@media (min-width: 768px) {
+  .kk-about-stamp {
+    border-width: 6px;
+  }
+}
+
+/* Continuous cinnamon-swirl spiral rotation (pb-row-swirl__swirl) */
+@keyframes swirlSpinning {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.animate-swirl-spin {
+  animation: swirlSpinning 14s linear infinite;
+  will-change: transform;
+}
+
+/* Continuous footer flower decoration spin (siteFooterDecoration) */
+@keyframes siteFooterDecoration {
+  0% {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+.animate-footer-flower {
+  animation: siteFooterDecoration 3.2s linear infinite;
+  will-change: transform;
+}
+
+/* Hide scrollbars on horizontal snap-scroll mobile photo carousel */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
 
-/* Modern warm porcelain-linen architectural canvas with restrained daylight warmth */
-.parchment-canvas {
-  background-color: #FBF7F1;
-  background-image:
-    radial-gradient(ellipse 68% 36% at 12% 4%, rgba(200, 122, 36, 0.08) 0%, transparent 64%),
-    radial-gradient(ellipse 52% 32% at 88% 18%, rgba(168, 99, 28, 0.06) 0%, transparent 60%),
-    radial-gradient(ellipse 58% 36% at 50% 82%, rgba(200, 122, 36, 0.05) 0%, transparent 64%);
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
-/* Modern crisp architectural frosted linen panel */
-.glass-parchment {
-  background: linear-gradient(
-    155deg,
-    rgba(255, 253, 250, 0.92) 0%,
-    rgba(248, 241, 231, 0.78) 100%
-  );
-  backdrop-filter: blur(14px) saturate(118%);
-  -webkit-backdrop-filter: blur(14px) saturate(118%);
-  border: 1px solid rgba(31, 20, 14, 0.08);
-  box-shadow:
-    0 12px 30px rgba(20, 13, 9, 0.05),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-}
-
-/* Modern deep-roast architectural glass panel */
-.glass-espresso {
-  background: linear-gradient(
-    155deg,
-    rgba(39, 24, 16, 0.96) 0%,
-    rgba(24, 15, 10, 0.98) 100%
-  );
-  backdrop-filter: blur(18px) saturate(125%);
-  -webkit-backdrop-filter: blur(18px) saturate(125%);
-  border: 1px solid rgba(230, 164, 84, 0.18);
-  box-shadow:
-    0 20px 44px rgba(14, 8, 4, 0.32),
-    inset 0 1px 0 rgba(251, 247, 241, 0.12);
-}
-
-/* Clean editorial angled backdrop for hero spotlight */
-.espresso-slant-card {
-  clip-path: polygon(0 10%, 100% 0%, 100% 100%, 0% 100%);
-}
-
-@media (min-width: 640px) {
-  .espresso-slant-card {
-    clip-path: polygon(0 13%, 100% 0%, 100% 100%, 0% 100%);
-  }
-}
-
-/* Compositor-only gentle ambient motions */
-@keyframes liquidDriftSlow {
+/* Krem & Kanel bouncy hero wordmark stretch transition */
+@keyframes kkWordmarkLeft {
   0% {
-    transform: translate3d(0, 0, 0);
-  }
-  50% {
-    transform: translate3d(-3.5%, 0, 0);
-  }
-  100% {
-    transform: translate3d(0, 0, 0);
-  }
-}
-
-@keyframes liquidDriftReverse {
-  0% {
-    transform: translate3d(-2.5%, 0, 0);
-  }
-  50% {
-    transform: translate3d(2%, 0, 0);
-  }
-  100% {
-    transform: translate3d(-2.5%, 0, 0);
-  }
-}
-
-@keyframes floatGentle {
-  0%, 100% {
-    transform: translate3d(0, 0px, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
-@keyframes steamRise {
-  0% {
-    transform: translate3d(0, 10px, 0) scaleY(0.9);
     opacity: 0;
+    transform: translateX(-7vw) scaleX(1.38);
   }
-  40% {
-    opacity: 0.42;
+  15% {
+    opacity: 1;
   }
   100% {
-    transform: translate3d(4px, -22px, 0) scaleY(1.1);
-    opacity: 0;
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
   }
 }
 
-@keyframes waterRipplePulse {
+@keyframes kkWordmarkRight {
   0% {
-    transform: scale(0.88);
-    opacity: 0.45;
+    opacity: 0;
+    transform: translateX(7vw) scaleX(1.38);
+  }
+  15% {
+    opacity: 1;
   }
   100% {
-    transform: scale(1.24);
-    opacity: 0;
+    opacity: 1;
+    transform: translateX(0) scaleX(1);
   }
 }
 
-.animate-liquid-slow {
-  animation: liquidDriftSlow 12s ease-in-out infinite;
+.animate-kk-word-left {
+  transform-origin: left center;
+  animation: kkWordmarkLeft 1.35s var(--bounce-easing) 0.42s both;
 }
 
-.animate-liquid-reverse {
-  animation: liquidDriftReverse 15s ease-in-out infinite;
+.animate-kk-word-right {
+  transform-origin: right center;
+  animation: kkWordmarkRight 1.35s var(--bounce-easing) 0.48s both;
 }
 
-.animate-float-gentle {
-  animation: floatGentle 6.5s ease-in-out infinite;
+/* Krem & Kanel signature masked char drop clip */
+.kk-word-mask {
+  clip-path: inset(-0.16em -0.06em -0.14em -0.06em);
+  display: inline-flex;
 }
 
-.animate-steam-1 {
-  animation: steamRise 4.4s ease-in-out infinite;
+/* Exact Krem & Kanel `.pb-row-swirl__titleDecoration` center-slit clip-path reveal + image zoom-out */
+.kk-slit-reveal {
+  clip-path: inset(50% 0% 50% 0% round 18px);
+  transition: clip-path 820ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.animate-steam-2 {
-  animation: steamRise 5.2s ease-in-out 1.4s infinite;
+.kk-slit-reveal.is-open {
+  clip-path: inset(0% 0% 0% 0% round 18px);
 }
 
-.animate-water-ripple {
-  animation: waterRipplePulse 4s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+.kk-slit-img {
+  transform: scale(1.7);
+  transition: transform 1100ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.kk-slit-reveal.is-open .kk-slit-img {
+  transform: scale(1);
+}
+
+/* Exact Krem & Kanel `.site-footer__imgWrap` bottom-to-top rounded clip-path reveal */
+.kk-footer-reveal {
+  clip-path: inset(85% 0% 0% 0% round 30px);
+  transition: clip-path 950ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.kk-footer-reveal.is-open {
+  clip-path: inset(0% 0% 0% 0% round 30px);
+}
+
+.kk-footer-reveal-img {
+  transform: translateY(18%) scale(1.06);
+  transition: transform 1050ms cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.kk-footer-reveal.is-open .kk-footer-reveal-img {
+  transform: translateY(0%) scale(1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .animate-swirl-spin,
+  .animate-footer-flower,
+  .animate-kk-word-left,
+  .animate-kk-word-right {
+    animation: none !important;
+  }
+  .kk-slit-reveal,
+  .kk-footer-reveal {
+    clip-path: inset(0% 0% 0% 0% round 18px) !important;
+  }
+  .kk-slit-img,
+  .kk-footer-reveal-img {
+    transform: none !important;
+  }
+  * {
     scroll-behavior: auto !important;
   }
 }
